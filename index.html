@@ -170,7 +170,28 @@ html{overflow-x:clip}body{max-width:100%}
 #chips button.on{background:#1b1a17;border-color:#1b1a17;color:#fff;font-weight:600}
 .cv .pc{position:absolute;top:0;right:9px;padding:6px 7px 12px;background:#1b1a17;color:#fff;font:600 12px/1 Inter,system-ui,sans-serif;clip-path:polygon(0 0,100% 0,100% 100%,50% 82%,0 100%)}
 #lib .bk .cv{box-shadow:0 6px 14px rgba(30,30,20,.16)}
-</style></head><body class="home"><main>
+
+/* ===== finitions façon Kindle (mesures relevées sur 390 px) ===== */
+body.home main{padding:8px 16px 96px}
+.hh{padding:6px 0 14px}.hh h1{font:700 22px/1.2 Source,Georgia,serif;letter-spacing:0}
+.hi button{width:36px;height:36px;margin-right:-6px}.hi svg.ic{width:20px;height:20px;stroke-width:2}
+.abar{gap:8px;margin-top:0}.abar button{height:40px;border-radius:20px;font:600 15px Inter,system-ui,sans-serif;gap:8px}.abar svg{width:18px;height:18px;stroke-width:2}
+#sbox{margin:14px 0 12px}#sbox svg{left:14px;width:20px;height:20px;margin-top:-10px;stroke-width:2}
+#q{height:40px;border:1.5px solid #8d887c;border-radius:20px;padding:0 14px 0 42px;font:16px Inter,system-ui,sans-serif}
+#chips{gap:8px;margin-bottom:18px}#chips button{height:31px;padding:0 16px;border:1.5px solid #8d887c;border-radius:16px;font:400 16px/1 Inter,system-ui,sans-serif}#chips button.on{font-weight:500}
+#lib.grid{grid-template-columns:repeat(3,1fr);gap:18px;margin:0;padding:0 13px}
+#lib .bk{position:relative;display:flex;align-items:flex-end;justify-content:center;aspect-ratio:2/3;width:100%}
+#lib .bk .au{display:none}
+#lib .bk .cv{width:100%;height:auto;aspect-ratio:2/3;padding:9px;border-radius:2px;box-shadow:none}
+#lib .bk .cv.im{aspect-ratio:auto;padding:0;background:none}
+#lib .bk .cv.im img{position:static;display:block;width:100%;height:100%;object-fit:fill}
+#lib .cv.sm b{font-size:13px;line-height:1.15}
+#lib .add{aspect-ratio:2/3;border-radius:2px;font-size:13px;gap:6px}
+.cv .pc{top:0;right:5px;width:28px;height:36px;box-sizing:border-box;padding:7px 0 0;text-align:center;font:600 12px/1 Inter,system-ui,sans-serif;clip-path:polygon(0 0,100% 0,100% 100%,50% 80%,0 100%)}
+.cv .ok{position:absolute;right:8px;bottom:8px;width:19px;height:19px;border-radius:50%;background:#1b1a17;display:grid;place-items:center}.cv .ok svg{width:12px;height:12px;fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+#tabs{padding:6px 8px calc(6px + env(safe-area-inset-bottom))}#tabs button{gap:3px;padding:4px 0;font:500 13px Inter,system-ui,sans-serif}#tabs svg.ic{width:22px;height:22px;stroke-width:1.9}
+#tabs button.on{color:#23407A;font-weight:600}
+#lib .cv.dn b{padding-right:20px}</style></head><body class="home"><main>
 <div id="rdtop" hidden><div id="pl"><i id="plf"></i></div><div class="tb"><span id="tlab"></span><div class="tr"><button id="tocb2" hidden aria-label="Sommaire"><svg class="ic" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button><button id="aab" aria-label="Affichage : police, taille, fond">Aa</button></div></div></div>
 <button id="edit" hidden>← Nouveau texte</button>
 <input id="file" type="file" accept=".epub,application/epub+zip" tabindex="-1" aria-hidden="true">
@@ -178,7 +199,7 @@ html{overflow-x:clip}body{max-width:100%}
 <div id="bar" hidden><span id="bch"></span><span id="bcr" style="opacity:.6;white-space:nowrap"></span><span id="bpg"></span><span id="bpc"></span></div>
 <p id="sync" role="status"></p>
 <div id="home">
-<div class="hh"><h1>Lumen</h1><div class="hi"><button id="hset" aria-label="Réglages"><svg class="ic" viewBox="0 0 24 24"><path d="M4 8h9M17 8h3M4 16h3M11 16h9"/><circle cx="15" cy="8" r="2"/><circle cx="9" cy="16" r="2"/></svg></button></div></div>
+<div class="hh"><h1>Lumen</h1><div class="hi"><button id="hsort" aria-label="Trier : récents d’abord"><svg class="ic" viewBox="0 0 24 24"><path d="M8 20V5M4 9l4-4 4 4M16 4v15M12 15l4 4 4-4"/></svg></button></div></div>
 <section id="arts"><div class="abar"><button id="paste"><svg class="ic" viewBox="0 0 24 24"><rect x="6" y="5" width="12" height="16" rx="2"/><path d="M9 5V4h6v1"/></svg>Coller un texte</button><button id="typ"><svg class="ic" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg>Saisir</button></div><p id="pmsg" role="status"></p><div id="typing" hidden><textarea id="src" aria-label="Votre texte" placeholder="Collez ou saisissez votre texte ici. Ensuite, touchez un mot, ou sélectionnez une expression, pour la comprendre."></textarea><button id="go">Lire le texte</button></div></section>
 <div id="sbox"><svg class="ic" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="q" type="search" placeholder="Rechercher dans ma bibliothèque" aria-label="Rechercher un livre"></div>
 <div id="chips" role="group" aria-label="Filtrer"><button data-c="all" class="on" aria-pressed="true">Tous</button><button data-c="cur" aria-pressed="false">En cours</button><button data-c="done" aria-pressed="false">Terminés</button></div>
@@ -421,14 +442,14 @@ function place(k){try{return +(localStorage.getItem('at:'+k)??(k==='last'?localS
 const ic=new Map(),getInfo=b=>{if(!ic.has(b.k))ic.set(b.k,info(b.data).catch(()=>({cover:'',author:''})));return ic.get(b.k)};
 let tab='home';
 async function openBook(k,data){key=k;await load(data,place(k));if(k==='last'){const w0=await store('readwrite');key=bookTitle||'Mon livre';w0.put({data,title:key},key);w0.delete('last');mark()}}
-let chip='all';
+let chip='all',sortm='recent';
 function setTab(t){tab=t;$('arts').hidden=t!=='home';$('t-home').classList.toggle('on',t==='home');$('t-lib').classList.toggle('on',t==='lib');scrollTo(0,0);drawLib()}
 function svgPlus(){const s=document.createElementNS('http://www.w3.org/2000/svg','svg');s.setAttribute('viewBox','0 0 24 24');s.setAttribute('class','ic');const p=document.createElementNS('http://www.w3.org/2000/svg','path');p.setAttribute('d','M12 5v14M5 12h14');s.append(p);return s}
 async function drawLib(){try{const st=await store('readonly'),ks=st.getAllKeys(),vs=st.getAll();vs.onsuccess=()=>{
 const num=s=>{try{return +localStorage.getItem(s)||0}catch(e){return 0}},el=(tag,c,t)=>{const x=document.createElement(tag);if(c)x.className=c;if(t!=null)x.textContent=t;return x};
 const pct=k=>num('q:'+k)?Math.min(100,Math.round(num('q:'+k))):(num('n:'+k)?Math.round(num('at:'+k)/num('n:'+k)*100):0);
-const all=ks.result.map((k,n)=>({k,v:vs.result[n],t:num('t:'+k)})).sort((a,b)=>b.t-a.t);all.forEach(b=>{b.data=b.v.data||b.v;b.title=b.v.title||'Dernier livre ouvert';b.pr=pct(b.k)});
-const cover=b=>{const c=el('span','cv sm');c.append(el('b','',b.title));getInfo(b).then(x=>{try{if(x.author)localStorage.setItem('a:'+b.k,x.author)}catch(e){}if(x.cover){const im=el('img');im.alt='';im.src=x.cover;c.querySelectorAll('b').forEach(n=>n.remove());c.prepend(im)}});if(b.pr>0)c.append(el('span','pc',b.pr>=99?'Lu':b.pr+'%'));return c};
+const all=ks.result.map((k,n)=>({k,v:vs.result[n],t:num('t:'+k)}));all.forEach(b=>{b.data=b.v.data||b.v;b.title=b.v.title||'Dernier livre ouvert';b.pr=pct(b.k)});all.sort(sortm==='title'?(a,b)=>a.title.localeCompare(b.title,'fr'):(a,b)=>b.t-a.t);
+const cover=b=>{const c=el('span','cv sm');c.append(el('b','',b.title));getInfo(b).then(x=>{try{if(x.author)localStorage.setItem('a:'+b.k,x.author)}catch(e){}if(x.cover){const im=el('img');im.alt='';im.onload=()=>{const r=im.naturalWidth/im.naturalHeight,cell=2/3;c.className='cv im';if(r<cell)c.style.width=(r/cell*100)+'%';else c.style.height=(cell/r*100)+'%'};im.src=x.cover;c.querySelectorAll('b').forEach(n=>n.remove());c.prepend(im)}});if(b.pr>=99){c.classList.add('dn');const o=el('span','ok');o.setAttribute('role','img');o.setAttribute('aria-label','Lu');o.innerHTML='<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';c.append(o)}else if(b.pr>0)c.append(el('span','pc',b.pr+'%'));return c};
 const q=$('q').value.trim().toLowerCase();let list=all;
 if(chip==='cur')list=list.filter(b=>b.pr>0&&b.pr<99);else if(chip==='done')list=list.filter(b=>b.pr>=99);
 if(q)list=list.filter(b=>(b.title+' '+(localStorage.getItem('a:'+b.k)||'')).toLowerCase().includes(q));
@@ -437,12 +458,12 @@ for(const b of list){const it=el('button','bk');it.type='button';it.dataset.k=b.
 if((q||chip!=='all')&&!list.length)lib.append(el('p','empty','Aucun livre ne correspond.'));
 const add=el('button','add');add.type='button';add.append(svgPlus(),document.createTextNode('Ajouter un EPUB'));add.onclick=()=>$('file').click();lib.append(add)}}catch(e){}}
 $('t-home').onclick=()=>setTab('home');$('t-lib').onclick=()=>setTab('lib');document.querySelectorAll('#chips button').forEach(b=>b.onclick=()=>{chip=b.dataset.c;document.querySelectorAll('#chips button').forEach(x=>{const on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-pressed',on)});drawLib()});
-$('q').oninput=()=>drawLib();
+$('q').oninput=()=>drawLib();$('hsort').onclick=()=>{sortm=sortm==='recent'?'title':'recent';$('hsort').setAttribute('aria-label',sortm==='recent'?'Trier : récents d’abord':'Trier : par titre');$('sync').textContent=sortm==='recent'?'Tri : récents d’abord':'Tri : par titre A–Z';setTimeout(()=>{if(/^Tri/.test($('sync').textContent))$('sync').textContent=''},1500);drawLib()};
 $('typ').onclick=()=>{const t=$('typing');t.hidden=!t.hidden;if(!t.hidden)$('src').focus()};
 $('paste').onclick=async()=>{let t='',err='';try{t=await navigator.clipboard.readText()}catch(e){err=e&&e.name||'erreur'}$('typing').hidden=false;if(t&&t.trim()){$('src').value=t;$('pmsg').textContent='';requestAnimationFrame(()=>$('go').scrollIntoView({block:'center',behavior:'smooth'}));return}$('pmsg').textContent=err?'Le téléphone n’autorise pas la lecture du presse-papiers. Touchez le texte copié proposé au-dessus du clavier, ou appuyez longuement dans la zone puis « Coller ».':'Le presse-papiers est vide. Copiez d’abord un texte.';$('src').focus()};
 /* ===== réglages : clé Gemini ===== */
 function openCfg(){ctl&&ctl.abort();$('pop').hidden=true;$('kmsg').textContent='';$('cfg').hidden=false;syncOv();$('key').value=gkey()}
-$('hset').onclick=$('t-set').onclick=openCfg;
+$('t-set').onclick=openCfg;
 $('cx').onclick=closeCfg;
 $('ksave').onclick=()=>{const v=$('key').value.trim();try{localStorage.setItem('gk',v);for(const k of ['gm2','gv','gm'])localStorage.removeItem(k)}catch(e){}$('kmsg').textContent=v?'Clé enregistrée sur cet appareil.':'Aucune clé saisie.';setTimeout(closeCfg,v?900:0)};
 $('kdel').onclick=()=>{try{localStorage.removeItem('gk');for(const k of ['gm2','gv','gm'])localStorage.removeItem(k)}catch(e){}$('key').value='';$('kmsg').textContent='Clé effacée.';setTimeout(closeCfg,700)};
