@@ -418,7 +418,7 @@ const num=s=>{try{return +localStorage.getItem(s)||0}catch(e){return 0}},el=(tag
 const all=ks.result.map((k,n)=>({k,v:vs.result[n],t:num('t:'+k)})).sort((a,b)=>b.t-a.t);all.forEach(b=>{b.data=b.v.data||b.v;b.title=b.v.title||'Dernier livre ouvert'});
 const cover=(b,big)=>{const c=el('span','cv'+(big?'':' sm'));const au=el('i','','');if(big)c.append(au);c.append(el('b','',b.title));getInfo(b).then(x=>{try{if(x.author)localStorage.setItem('a:'+b.k,x.author)}catch(e){}au.textContent=x.author;if(x.cover){const im=el('img');im.alt='';im.src=x.cover;c.textContent='';c.append(im)}});return c};
 $('today').textContent=new Date().toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'}).toUpperCase();
-const showCur=tab==='home'&&all.length;$('curs').hidden=!showCur;const cur=$('cur');cur.textContent='';
+$('libs').hidden=tab==='home'&&all.length>0;const showCur=tab==='home'&&all.length;$('curs').hidden=!showCur;const cur=$('cur');cur.textContent='';
 if(showCur){const b=all[0],pr=num('q:'+b.k)?Math.min(100,Math.round(num('q:'+b.k))):(num('n:'+b.k)?Math.round(num('at:'+b.k)/num('n:'+b.k)*100):0);
 const wrap=el('div','curc'),btn=el('button','bk');btn.type='button';btn.dataset.k=b.k;btn.append(cover(b,true));btn.onclick=()=>openBook(b.k,b.data);
 const ci=el('div','ci'),au=el('p','au','');getInfo(b).then(x=>au.textContent=x.author);const pg=el('div','pg'),bar=el('div','pgb'),fill=el('i');fill.style.width=pr+'%';bar.append(fill);pg.append(bar,el('p','pt',pr+' % lu'));ci.append(el('h2','',b.title),au,pg);wrap.append(btn,ci);
