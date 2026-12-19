@@ -211,7 +211,7 @@ body.home main{padding:8px 16px 96px}
 <button id="next" hidden>Chapitre suivant</button>
 <button id="sel" class="act" hidden>Expliquer la sélection</button>
 <div id="pop" hidden><button id="x" aria-label="Fermer">✕</button><div id="in"><b id="term"></b><div id="def" aria-live="polite"></div></div></div>
-<div id="cfg" hidden role="dialog" aria-label="Réglages des explications"><button id="cx" aria-label="Fermer">✕</button><b>Explications avec Gemini (gratuit)</b><p>Collez votre clé Google AI Studio. Sans clé, l’application affiche un dictionnaire gratuit.</p><input id="key" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Clé API Gemini" aria-label="Clé API Gemini"><div class="row"><button id="ksave">Enregistrer</button><button id="kdel">Effacer</button></div><p id="kmsg" role="status" style="margin:0"></p><a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Créer une clé gratuite ↗</a><small>La clé reste sur cet appareil et n’est envoyée qu’à Google. Sur l’offre gratuite de l’API Gemini, Google peut utiliser les extraits envoyés pour améliorer ses produits.</small></div>
+<div id="cfg" hidden role="dialog" aria-label="Réglages des explications"><button id="cx" aria-label="Fermer">✕</button><b>Explications avec Gemini (gratuit)</b><p>Collez votre clé Google AI Studio. Sans clé, l’application affiche un dictionnaire gratuit.</p><input id="key" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Clé API Gemini" aria-label="Clé API Gemini"><div class="row"><button id="ksave">Enregistrer</button><button id="kdel">Effacer</button></div><p id="kmsg" role="status" style="margin:0"></p><button id="upd" type="button" style="margin:14px 0 4px;width:100%;height:44px;border:1.5px solid #8d887c;border-radius:22px;background:none;font:600 15px Inter,system-ui,sans-serif;color:#1b1a17">Recharger la dernière version</button><small id="ver"></small><a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Créer une clé gratuite ↗</a><small>La clé reste sur cet appareil et n’est envoyée qu’à Google. Sur l’offre gratuite de l’API Gemini, Google peut utiliser les extraits envoyés pour améliorer ses produits.</small></div>
 <div id="ovl" hidden></div>
 <div id="aa" hidden role="dialog" aria-label="Affichage"><div class="grab"></div><h3>Affichage</h3>
 <span class="lab">Police</span>
@@ -467,7 +467,9 @@ $('t-set').onclick=openCfg;
 $('cx').onclick=closeCfg;
 $('ksave').onclick=()=>{const v=$('key').value.trim();try{localStorage.setItem('gk',v);for(const k of ['gm2','gv','gm'])localStorage.removeItem(k)}catch(e){}$('kmsg').textContent=v?'Clé enregistrée sur cet appareil.':'Aucune clé saisie.';setTimeout(closeCfg,v?900:0)};
 $('kdel').onclick=()=>{try{localStorage.removeItem('gk');for(const k of ['gm2','gv','gm'])localStorage.removeItem(k)}catch(e){}$('key').value='';$('kmsg').textContent='Clé effacée.';setTimeout(closeCfg,700)};
-if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+const VER='v4 · 20 déc. 00:02';$('ver').textContent='Version '+VER;
+$('upd').onclick=async()=>{$('upd').textContent='Mise à jour…';try{const r=await navigator.serviceWorker.getRegistrations();await Promise.all(r.map(x=>x.unregister()));const k=await caches.keys();await Promise.all(k.map(x=>caches.delete(x)))}catch(e){}location.replace(location.pathname+'?v='+Date.now())};
+if('serviceWorker' in navigator){const had=!!navigator.serviceWorker.controller;navigator.serviceWorker.register('sw.js').catch(()=>{});navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!window.__rl){window.__rl=1;location.reload()}})}
 store('readwrite').then(st=>{const q=st.openCursor();q.onsuccess=()=>{const c=q.result;if(!c)return drawLib();if(c.value.data&&c.value.data.chapters)c.delete();c.continue()}}).catch(()=>{});
 
 </script></body></html>
