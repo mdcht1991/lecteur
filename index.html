@@ -119,6 +119,7 @@ body:not(.home) main{padding-top:84px}
 #pl{height:3px;background:var(--line)}#plf{display:block;height:100%;width:0;background:#7b2d22}
 .tb{max-width:640px;margin:0 auto;height:58px;padding:0 24px;display:flex;align-items:center;justify-content:space-between;gap:12px}
 #tlab{min-width:0;padding:4px 0;font:600 12.5px/1.4 Inter,system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tr{display:flex;gap:8px;flex:none}#tocb2{width:46px;height:46px;border:0;border-radius:50%;background:var(--seg);color:var(--fg);display:grid;place-items:center;cursor:pointer}#tocb2.on{background:var(--fg);color:var(--bg)}#tocb2 svg{width:22px;height:22px}
 #aab{flex:none;width:46px;height:46px;border:0;border-radius:50%;background:var(--seg);color:var(--fg);font:400 21px Source,Georgia,serif;cursor:pointer}
 #ovl{position:fixed;inset:0;z-index:7;background:rgba(20,18,12,.32)}
 #aa{position:fixed;z-index:8;left:0;right:0;bottom:0;max-width:640px;margin:auto;max-height:88vh;overflow:auto;box-sizing:border-box;padding:12px 24px calc(30px + env(safe-area-inset-bottom));border-radius:28px 28px 0 0;background:var(--sheet);color:var(--fg);box-shadow:0 -18px 50px #00000030;animation:up .4s cubic-bezier(.2,.8,.2,1);font-family:Inter,system-ui,sans-serif}
@@ -159,7 +160,7 @@ html{overflow-x:clip}body{max-width:100%}
 #cx{position:absolute;right:16px;top:16px;width:40px;height:40px;padding:0;border:0;border-radius:50%;background:var(--seg);color:var(--mut);font:16px system-ui,sans-serif;cursor:pointer}
 #def .fine{display:block;margin-top:12px;font:12.5px/1.45 system-ui,sans-serif;color:var(--mut)}#def .fine a{color:var(--acc);font-weight:600}
 </style></head><body class="home"><main>
-<div id="rdtop" hidden><div id="pl"><i id="plf"></i></div><div class="tb"><span id="tlab"></span><button id="aab" aria-label="Affichage : police, taille, fond">Aa</button></div></div>
+<div id="rdtop" hidden><div id="pl"><i id="plf"></i></div><div class="tb"><span id="tlab"></span><div class="tr"><button id="tocb2" hidden aria-label="Sommaire"><svg class="ic" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button><button id="aab" aria-label="Affichage : police, taille, fond">Aa</button></div></div></div>
 <button id="edit" hidden>← Nouveau texte</button>
 <input id="file" type="file" accept=".epub,application/epub+zip" tabindex="-1" aria-hidden="true">
 <div id="nav" hidden><button id="prev" aria-label="Chapitre précédent">‹</button><button id="tocb" aria-expanded="false" aria-controls="toc" style="flex:1">☰ Sommaire</button><button id="fwd" aria-label="Chapitre suivant">›</button></div>
@@ -283,7 +284,7 @@ if(!noKick&&l0.length>3&&l0[0].length<=30&&/\p{L}{3}/u.test(l0[0])&&l0[0]===l0[0
 return articleCore(t)}
 function articleCore(t){const l=t.split(/\n+/).map(x=>x.trim()).filter(Boolean);const short=(x,n)=>x&&x.length<=n&&!/[.!;:,]$/.test(x);const b=l[1]||'';const byline=b.length<=120&&!/[.!?;:,]$/.test(b)&&(/^(by|par)\s/i.test(b)||(/\p{L}/u.test(b)&&b===b.toUpperCase()));const name=short(b,100)&&b.split(/\s+/).every(w=>!/^\p{Ll}/u.test(w)||/^(et|and|de|du|à|van|von)$/.test(w));const title=l.length>1&&l[0].length<=150&&(byline||short(l[0],150));const author=title&&l.length>2&&(byline||name);const s=author?2:title?1:-1;const chapo=s>0&&l.length>s+1&&l[s].length<=350?s:-1;const first=l.findIndex((x,i)=>i>=Math.max(s,0)&&i!==chapo&&x.length>100&&/^\p{L}{2}/u.test(x));return l.map((text,i)=>({text,c:title&&i===0?'t':author&&i===1?'au':i===chapo?'ch':i===first?'dc':''}))}
 let book=null,at=0,toc=[],cur=null,key=null,bookTitle='';
-function bookUI(){$('nav').hidden=$('next').hidden=!book}
+function bookUI(){$('nav').hidden=$('next').hidden=!book;$('tocb2').hidden=!book}
 const xml=(t,type='application/xml')=>new DOMParser().parseFromString(t,type);
 let lastData=null;
 async function load(data,start){lastData=data;if(data.chapters){bookTitle=data.title;book=data.chapters;toc=data.toc;cur=null;return resume(start)}const zip=await JSZip.loadAsync(data);const read=n=>zip.file(n).async('string');
@@ -325,8 +326,9 @@ const e=[...toc].reverse().find(t=>t.i<at||(t.i===at&&t.b<=n+1))||toc[0];$('bch'
 function solid(){for(const el of [document.body,document.documentElement]){const c=getComputedStyle(el).backgroundColor;if(c&&c!=='transparent'&&!/, 0\)$/.test(c))return c}return 'Canvas'}
 let bt=0,bt2=0;addEventListener('scroll',()=>{const b=$('bar');if(!book||$('out').hidden||!$('pop').hidden){b.hidden=true;return}clearTimeout(bt2);if(b.hidden){b.style.opacity=0;b.hidden=false;b.style.background=solid();void b.offsetWidth}b.style.transition='opacity .12s ease-out';b.style.opacity=1;requestAnimationFrame(drawBar);clearTimeout(bt);bt=setTimeout(()=>{b.style.transition='opacity .3s ease-in';b.style.opacity=0;bt2=setTimeout(()=>b.hidden=true,320)},450)},{passive:true});
 let mt=0;addEventListener('scroll',()=>{clearTimeout(mt);mt=setTimeout(mark,200)},{passive:true});addEventListener('pagehide',mark);document.addEventListener('visibilitychange',()=>{if(document.hidden)mark()});
-$('prev').onclick=()=>go(at-1);$('fwd').onclick=$('next').onclick=()=>go(at+1);function showToc(on){if(on)$('bar').hidden=true;$('toc').hidden=!on;syncOv();$('tocb').setAttribute('aria-expanded',on);if(book){$('out').hidden=on;$('next').hidden=on||at===book.length-1}}
+$('prev').onclick=()=>go(at-1);$('fwd').onclick=$('next').onclick=()=>go(at+1);function showToc(on){$('tocb2').classList.toggle('on',!!on);if(on)$('bar').hidden=true;$('toc').hidden=!on;syncOv();$('tocb').setAttribute('aria-expanded',on);if(book){$('out').hidden=on;$('next').hidden=on||at===book.length-1}}
 function drawToc(){const box=$('toc');box.textContent='';const now=cur&&cur.i===at?cur:toc.find(t=>t.i===at)||[...toc].reverse().find(t=>t.i<at);for(const t of toc){const b=document.createElement('button');b.type='button';b.className='te'+(t.depth||/^\d/.test(t.label)?'':' top')+(t===now?' cur':'');b.textContent=t.label;b.onclick=()=>{cur=t;go(t.i);if(t.b)$('out').querySelectorAll('p')[t.b]?.scrollIntoView()};box.append(b)}}
+$('tocb2').onclick=()=>$('tocb').click();
 $('tocb').onclick=()=>{const on=$('toc').hidden;if(on){ctl&&ctl.abort();$('pop').hidden=true;drawToc()}showToc(on);if(on)$('toc').querySelector('.cur')?.scrollIntoView({block:'center'})};
 function store(mode){return new Promise((ok,no)=>{const r=indexedDB.open('lecteur',1);r.onupgradeneeded=()=>r.result.createObjectStore('b');r.onerror=()=>no(r.error);r.onsuccess=()=>ok(r.result.transaction('b',mode).objectStore('b'))})}
 $('file').onchange=async e=>{const f=e.target.files[0];if(!f)return;e.target.value='';const old=key;try{const data=await f.arrayBuffer();key=f.name;await load(data,place(key));(await store('readwrite')).put({data,title:bookTitle||f.name.replace(/\.epub$/i,'')},key);ic.delete(key);drawLib()}catch(err){key=old;if(!book){render([{text:"Impossible d'ouvrir ce livre. Le fichier est peut-être protégé (DRM) ou endommagé."}])}}};
