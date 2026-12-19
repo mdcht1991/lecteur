@@ -160,6 +160,16 @@ html{overflow-x:clip}body{max-width:100%}
 #cfg a{color:var(--acc);font-weight:600;font-size:14px}#cfg small{display:block;margin-top:12px;color:var(--mut);font-size:12px;line-height:1.5}
 #cx{position:absolute;right:16px;top:16px;width:40px;height:40px;padding:0;border:0;border-radius:50%;background:var(--seg);color:var(--mut);font:16px system-ui,sans-serif;cursor:pointer}
 #def .fine{display:block;margin-top:12px;font:12.5px/1.45 system-ui,sans-serif;color:var(--mut)}#def .fine a{color:var(--acc);font-weight:600}
+
+.abar{display:flex;gap:10px;margin-top:6px}.abar button{flex:1;height:50px;border-radius:25px;font:600 16px Inter,system-ui,sans-serif;display:flex;align-items:center;justify-content:center;gap:9px}.abar svg{width:20px;height:20px}
+#paste{border:1.5px solid #1b1a17;background:#fff;color:#1b1a17}#typ{border:0;background:#ece7dc;color:#1b1a17}
+#pmsg{margin:12px 2px 0}
+#sbox{position:relative;margin:18px 0 14px}#sbox svg{position:absolute;left:16px;top:50%;width:21px;height:21px;margin-top:-10.5px;color:#59554b;pointer-events:none}
+#q{width:100%;height:50px;border:1.5px solid #8d887c;border-radius:25px;padding:0 18px 0 46px;font:16px Inter,system-ui,sans-serif;background:#fff;color:#1b1a17}
+#chips{display:flex;gap:8px;margin-bottom:22px}#chips button{height:40px;padding:0 18px;border:1.5px solid #8d887c;border-radius:20px;background:none;color:#1b1a17;font:500 15px Inter,system-ui,sans-serif}
+#chips button.on{background:#1b1a17;border-color:#1b1a17;color:#fff;font-weight:600}
+.cv .pc{position:absolute;top:0;right:9px;padding:6px 7px 12px;background:#1b1a17;color:#fff;font:600 12px/1 Inter,system-ui,sans-serif;clip-path:polygon(0 0,100% 0,100% 100%,50% 82%,0 100%)}
+#lib .bk .cv{box-shadow:0 6px 14px rgba(30,30,20,.16)}
 </style></head><body class="home"><main>
 <div id="rdtop" hidden><div id="pl"><i id="plf"></i></div><div class="tb"><span id="tlab"></span><div class="tr"><button id="tocb2" hidden aria-label="Sommaire"><svg class="ic" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button><button id="aab" aria-label="Affichage : police, taille, fond">Aa</button></div></div></div>
 <button id="edit" hidden>← Nouveau texte</button>
@@ -168,11 +178,11 @@ html{overflow-x:clip}body{max-width:100%}
 <div id="bar" hidden><span id="bch"></span><span id="bcr" style="opacity:.6;white-space:nowrap"></span><span id="bpg"></span><span id="bpc"></span></div>
 <p id="sync" role="status"></p>
 <div id="home">
-<div class="hh"><h1>Lumen</h1><div class="hi"><button id="hsearch" aria-label="Rechercher un livre"><svg class="ic" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></button><button id="hset" aria-label="Réglages"><svg class="ic" viewBox="0 0 24 24"><path d="M4 8h9M17 8h3M4 16h3M11 16h9"/><circle cx="15" cy="8" r="2"/><circle cx="9" cy="16" r="2"/></svg></button></div></div>
-<div id="sbox" hidden><input id="q" type="search" placeholder="Titre ou auteur" aria-label="Rechercher un livre"></div>
-<section id="curs" hidden><div class="rule"></div><div class="row2"><span class="lab">En cours de lecture</span><span class="lab" id="today"></span></div><div id="cur"></div></section>
-<section id="libs"><div class="rule"></div><div class="row2"><span class="lab" id="libt">Ma bibliothèque</span><button id="seeall" class="lnk">Tout voir</button></div><div id="lib"></div></section>
-<section id="arts"><div class="rule"></div><span class="lab">Lire un article</span><div class="card"><p>Collez un texte, puis touchez un mot pour le comprendre.</p><div class="btns"><button id="paste"><svg class="ic" viewBox="0 0 24 24"><rect x="6" y="5" width="12" height="16" rx="2"/><path d="M9 5V4h6v1"/></svg>Coller</button><button id="typ">Saisir</button></div><p id="pmsg" role="status"></p><div id="typing" hidden><textarea id="src" aria-label="Votre texte" placeholder="Collez ou saisissez votre texte ici. Ensuite, touchez un mot, ou sélectionnez une expression, pour la comprendre."></textarea><button id="go">Lire le texte</button></div></div></section>
+<div class="hh"><h1>Lumen</h1><div class="hi"><button id="hset" aria-label="Réglages"><svg class="ic" viewBox="0 0 24 24"><path d="M4 8h9M17 8h3M4 16h3M11 16h9"/><circle cx="15" cy="8" r="2"/><circle cx="9" cy="16" r="2"/></svg></button></div></div>
+<section id="arts"><div class="abar"><button id="paste"><svg class="ic" viewBox="0 0 24 24"><rect x="6" y="5" width="12" height="16" rx="2"/><path d="M9 5V4h6v1"/></svg>Coller un texte</button><button id="typ"><svg class="ic" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg>Saisir</button></div><p id="pmsg" role="status"></p><div id="typing" hidden><textarea id="src" aria-label="Votre texte" placeholder="Collez ou saisissez votre texte ici. Ensuite, touchez un mot, ou sélectionnez une expression, pour la comprendre."></textarea><button id="go">Lire le texte</button></div></section>
+<div id="sbox"><svg class="ic" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="q" type="search" placeholder="Rechercher dans ma bibliothèque" aria-label="Rechercher un livre"></div>
+<div id="chips" role="group" aria-label="Filtrer"><button data-c="all" class="on" aria-pressed="true">Tous</button><button data-c="cur" aria-pressed="false">En cours</button><button data-c="done" aria-pressed="false">Terminés</button></div>
+<div id="lib" class="grid"></div>
 </div>
 <div id="tabs"><button id="t-home" class="on"><svg class="ic" viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9H4z"/><path d="M10 20v-6h4v6"/></svg>Accueil</button><button id="t-lib"><svg class="ic" viewBox="0 0 24 24"><path d="M5 4v16M10 4v16M15 5l4 15"/></svg>Bibliothèque</button><button id="t-set"><svg class="ic" viewBox="0 0 24 24"><path d="M4 8h9M17 8h3M4 16h3M11 16h9"/><circle cx="15" cy="8" r="2"/><circle cx="9" cy="16" r="2"/></svg>Réglages</button></div>
 <div id="toc" role="navigation" aria-label="Sommaire" hidden></div>
@@ -411,25 +421,23 @@ function place(k){try{return +(localStorage.getItem('at:'+k)??(k==='last'?localS
 const ic=new Map(),getInfo=b=>{if(!ic.has(b.k))ic.set(b.k,info(b.data).catch(()=>({cover:'',author:''})));return ic.get(b.k)};
 let tab='home';
 async function openBook(k,data){key=k;await load(data,place(k));if(k==='last'){const w0=await store('readwrite');key=bookTitle||'Mon livre';w0.put({data,title:key},key);w0.delete('last');mark()}}
-function setTab(t){tab=t;$('curs').hidden=t!=='home';$('arts').hidden=t!=='home';$('seeall').hidden=t!=='home';$('sbox').hidden=t!=='lib';$('libt').textContent=t==='lib'?'Tous mes livres':'Ma bibliothèque';$('t-home').classList.toggle('on',t==='home');$('t-lib').classList.toggle('on',t==='lib');if(t!=='lib')$('q').value='';scrollTo(0,0);drawLib()}
+let chip='all';
+function setTab(t){tab=t;$('arts').hidden=t!=='home';$('t-home').classList.toggle('on',t==='home');$('t-lib').classList.toggle('on',t==='lib');scrollTo(0,0);drawLib()}
 function svgPlus(){const s=document.createElementNS('http://www.w3.org/2000/svg','svg');s.setAttribute('viewBox','0 0 24 24');s.setAttribute('class','ic');const p=document.createElementNS('http://www.w3.org/2000/svg','path');p.setAttribute('d','M12 5v14M5 12h14');s.append(p);return s}
 async function drawLib(){try{const st=await store('readonly'),ks=st.getAllKeys(),vs=st.getAll();vs.onsuccess=()=>{
 const num=s=>{try{return +localStorage.getItem(s)||0}catch(e){return 0}},el=(tag,c,t)=>{const x=document.createElement(tag);if(c)x.className=c;if(t!=null)x.textContent=t;return x};
-const all=ks.result.map((k,n)=>({k,v:vs.result[n],t:num('t:'+k)})).sort((a,b)=>b.t-a.t);all.forEach(b=>{b.data=b.v.data||b.v;b.title=b.v.title||'Dernier livre ouvert'});
-const cover=(b,big)=>{const c=el('span','cv'+(big?'':' sm'));const au=el('i','','');if(big)c.append(au);c.append(el('b','',b.title));getInfo(b).then(x=>{try{if(x.author)localStorage.setItem('a:'+b.k,x.author)}catch(e){}au.textContent=x.author;if(x.cover){const im=el('img');im.alt='';im.src=x.cover;c.textContent='';c.append(im)}});return c};
-$('today').textContent=new Date().toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'}).toUpperCase();
-$('libs').hidden=tab==='home'&&all.length>0;const showCur=tab==='home'&&all.length;$('curs').hidden=!showCur;const cur=$('cur');cur.textContent='';
-if(showCur){const b=all[0],pr=num('q:'+b.k)?Math.min(100,Math.round(num('q:'+b.k))):(num('n:'+b.k)?Math.round(num('at:'+b.k)/num('n:'+b.k)*100):0);
-const wrap=el('div','curc'),btn=el('button','bk');btn.type='button';btn.dataset.k=b.k;btn.append(cover(b,true));btn.onclick=()=>openBook(b.k,b.data);
-const ci=el('div','ci'),au=el('p','au','');getInfo(b).then(x=>au.textContent=x.author);const pg=el('div','pg'),bar=el('div','pgb'),fill=el('i');fill.style.width=pr+'%';bar.append(fill);pg.append(bar,el('p','pt',pr+' % lu'));ci.append(el('h2','',b.title),au,pg);wrap.append(btn,ci);
-const go=el('button','main','Reprendre la lecture');go.type='button';go.id='resume';const ar=document.createElementNS('http://www.w3.org/2000/svg','svg');ar.setAttribute('viewBox','0 0 24 24');ar.setAttribute('class','ic');const pp=document.createElementNS('http://www.w3.org/2000/svg','path');pp.setAttribute('d','M5 12h14M13 6l6 6-6 6');ar.append(pp);go.append(ar);go.onclick=()=>openBook(b.k,b.data);cur.append(wrap,go)}
-const q=$('q').value.trim().toLowerCase();let list=all;if(tab==='lib'&&q)list=all.filter(b=>(b.title+' '+(localStorage.getItem('a:'+b.k)||'')).toLowerCase().includes(q));if(tab==='home')list=all.slice(0,2);
-const lib=$('lib');lib.textContent='';lib.className=tab==='lib'?'grid':'row3';
-for(const b of list){const it=el('button','bk');it.type='button';it.dataset.k=b.k;const au=el('span','au','');getInfo(b).then(x=>au.textContent=x.author);it.append(cover(b,false),au);it.onclick=()=>openBook(b.k,b.data);lib.append(it)}
-if(tab==='lib'&&q&&!list.length)lib.append(el('p','empty','Aucun livre ne correspond.'));
+const pct=k=>num('q:'+k)?Math.min(100,Math.round(num('q:'+k))):(num('n:'+k)?Math.round(num('at:'+k)/num('n:'+k)*100):0);
+const all=ks.result.map((k,n)=>({k,v:vs.result[n],t:num('t:'+k)})).sort((a,b)=>b.t-a.t);all.forEach(b=>{b.data=b.v.data||b.v;b.title=b.v.title||'Dernier livre ouvert';b.pr=pct(b.k)});
+const cover=b=>{const c=el('span','cv sm');c.append(el('b','',b.title));getInfo(b).then(x=>{try{if(x.author)localStorage.setItem('a:'+b.k,x.author)}catch(e){}if(x.cover){const im=el('img');im.alt='';im.src=x.cover;c.querySelectorAll('b').forEach(n=>n.remove());c.prepend(im)}});if(b.pr>0)c.append(el('span','pc',b.pr>=99?'Lu':b.pr+'%'));return c};
+const q=$('q').value.trim().toLowerCase();let list=all;
+if(chip==='cur')list=list.filter(b=>b.pr>0&&b.pr<99);else if(chip==='done')list=list.filter(b=>b.pr>=99);
+if(q)list=list.filter(b=>(b.title+' '+(localStorage.getItem('a:'+b.k)||'')).toLowerCase().includes(q));
+const lib=$('lib');lib.textContent='';lib.className='grid';
+for(const b of list){const it=el('button','bk');it.type='button';it.dataset.k=b.k;const au=el('span','au','');getInfo(b).then(x=>au.textContent=x.author);it.append(cover(b),au);it.onclick=()=>openBook(b.k,b.data);lib.append(it)}
+if((q||chip!=='all')&&!list.length)lib.append(el('p','empty','Aucun livre ne correspond.'));
 const add=el('button','add');add.type='button';add.append(svgPlus(),document.createTextNode('Ajouter un EPUB'));add.onclick=()=>$('file').click();lib.append(add)}}catch(e){}}
-$('t-home').onclick=()=>setTab('home');$('t-lib').onclick=()=>setTab('lib');$('seeall').onclick=()=>setTab('lib');
-$('hsearch').onclick=()=>{setTab('lib');$('sbox').hidden=false;$('q').focus()};$('q').oninput=()=>drawLib();
+$('t-home').onclick=()=>setTab('home');$('t-lib').onclick=()=>setTab('lib');document.querySelectorAll('#chips button').forEach(b=>b.onclick=()=>{chip=b.dataset.c;document.querySelectorAll('#chips button').forEach(x=>{const on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-pressed',on)});drawLib()});
+$('q').oninput=()=>drawLib();
 $('typ').onclick=()=>{const t=$('typing');t.hidden=!t.hidden;if(!t.hidden)$('src').focus()};
 $('paste').onclick=async()=>{let t='',err='';try{t=await navigator.clipboard.readText()}catch(e){err=e&&e.name||'erreur'}$('typing').hidden=false;if(t&&t.trim()){$('src').value=t;$('pmsg').textContent='';requestAnimationFrame(()=>$('go').scrollIntoView({block:'center',behavior:'smooth'}));return}$('pmsg').textContent=err?'Le téléphone n’autorise pas la lecture du presse-papiers. Touchez le texte copié proposé au-dessus du clavier, ou appuyez longuement dans la zone puis « Coller ».':'Le presse-papiers est vide. Copiez d’abord un texte.';$('src').focus()};
 /* ===== réglages : clé Gemini ===== */
