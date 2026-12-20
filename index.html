@@ -51,8 +51,6 @@ p{margin:0;text-align:justify;text-wrap:pretty}p+p{text-indent:17px}
 .rvn{display:flex;gap:8px;margin:12px 0 14px}.rvn div{flex:1;display:flex;flex-direction:column;gap:4px}
 .rvn b{font:700 24px/1 Source,Georgia,serif;color:#1b1a17}.rvn span{font:400 13.5px/1.2 Inter,system-ui,sans-serif;color:#5a5852}
 .rvdn{display:none;margin:9px 0 0;font:400 14.9px/1.4 Inter,system-ui,sans-serif;color:#2a2925}
-#rvbk.done .rvn,#rvbk.done .rvgo{display:none}#rvbk.done .rvdn{display:block}#rvbk.done{cursor:default}#rvbk.done:active{background:#fff}
-#bank #rvbk{margin:4px 0 16px}
 #blist .blc{margin-left:8px;font:600 11.5px/1 Inter,system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#23407A;vertical-align:2px}
 #blist .bc .bg.bk2{margin-left:8px;border:1px solid #757678;background:transparent;color:#1b1a17}
 body.rvon{overflow:hidden}
@@ -362,7 +360,6 @@ svg.ic{stroke-width:1.5}.hi svg.ic{stroke-width:1.6}.abar svg,#sbox svg,#tabs sv
 <div id="lib" class="shelf"></div>
 <section id="arts"><div class="gband"></div><div class="asec"><h2>Lire un article</h2><p class="asub">Copiez un article, puis touchez un mot pour le comprendre.</p><div id="rvh" class="rvcard" role="button" tabindex="0" hidden><span class="rl">À réviser</span><p class="rvht" id="rvht"></p><button class="rvgo" type="button" tabindex="-1">Réviser</button></div><div id="resume" class="rcard" role="button" tabindex="0" hidden><span class="rl">En cours</span><p class="rt" id="rt"></p><p class="rm" id="rm"></p><button id="rbtn" type="button">Reprendre</button></div><button id="paste" type="button">Coller et lire l’article</button><p id="pmsg" role="status"></p><div id="typing" hidden><textarea id="src" aria-label="Votre texte" placeholder="Collez ou saisissez votre texte ici. Ensuite, touchez un mot, ou sélectionnez une expression, pour la comprendre."></textarea><button id="go" type="button">Lire l’article</button></div></div></section>
 <section id="bank" hidden>
-<div id="rvbk" class="rvcard" role="button" tabindex="0" hidden><span class="rl">Révisions du jour</span><div class="rvn"><div><b id="rvn1">0</b><span>Nouvelles</span></div><div><b id="rvn2">0</b><span>En cours</span></div><div><b id="rvn3">0</b><span>À revoir</span></div></div><p class="rvdn" id="rvdone"></p><button class="rvgo" type="button" tabindex="-1">Réviser</button></div>
 <div id="bchips" role="group" aria-label="Langue"><button id="bc-en" data-l="en" class="on" aria-pressed="true">Anglais</button><button id="bc-fr" data-l="fr" aria-pressed="false">Français</button></div>
 <div id="bsbox"><svg class="ic" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/></svg><input id="bq" type="search" placeholder="Rechercher dans ma banque" aria-label="Rechercher un terme"></div>
 <div id="blist"></div>
@@ -827,8 +824,6 @@ function rvLogSave(a){if(a.length>20000)a=a.slice(-20000);ls('rvLog',JSON.string
 function rvNextDay(){const td=rvDay(Date.now());let best=null;const all=bank.filter(rvOk);if(all.some(e=>!rvSt(e)))best=td+1;for(const e of all){if(!rvSt(e))continue;const d=rvDay(rvDue(e));if(d>td&&(best==null||d<best))best=d}return best==null?null:best-td}
 const rvWhen=n=>n==null?'':n===1?'demain':'dans '+n+' jours';
 function rvSync(){try{const q=rvQueues(),n=q.L.length+q.R.length+q.N.length,any=bank.some(rvOk);
-const b=$('rvbk');b.hidden=!any||bkSv||tab!=='bank';$('rvn1').textContent=q.N.length;$('rvn2').textContent=q.L.length;$('rvn3').textContent=q.R.length;
-b.classList.toggle('done',!n);const w=rvWhen(rvNextDay());$('rvdone').textContent='Rien à réviser aujourd’hui'+(w?' · Prochaine révision '+w:'');
 const h=$('rvh');h.hidden=!n;$('rvht').textContent=n+' carte'+(n>1?'s':'')+' aujourd’hui'}catch(e){}}
 /* écran de révision */
 let rvOn=false,rvCur=null,rvShow=false,rvPrev=null,rvUndo=[],rvStat={n:0,ok:0,t0:0},rvMode='',rvLast=null,rvDetE=null,rvTm=0,rvQ=null;
@@ -879,14 +874,14 @@ const g=el('div','rvg');[['Again',1],['Hard',2],['Good',3],['Easy',4]].forEach((
 $('rvx').onclick=rvClose;$('rvu').onclick=rvUndoIt;
 $('rvk').onclick=()=>{const e=rvCur;if(!e||rvMode)return;const before=rvKnow(e,true);rvUndo.push({e,before,c0:rvCnt(),kind:'k'});rvNext()};
 $('rvm').onclick=ev=>{if(rvCur&&!rvShow)rvReveal()};
-[$('rvbk'),$('rvh')].forEach(n=>{n.onclick=rvOpen;n.onkeydown=ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();rvOpen()}}});
+[$('rvh')].forEach(n=>{n.onclick=rvOpen;n.onkeydown=ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();rvOpen()}}});
 /* réglages */
 function rvSetDraw(){$('rvsn').textContent=rvNew();$('rvsr').textContent=Math.round(rvRet()*100)+' %'}
 document.querySelectorAll('#cfg .stp button').forEach(x=>x.onclick=()=>{const d=+x.dataset.d;if(x.dataset.k==='n')ls('rvNew',Math.max(0,Math.min(100,rvNew()+d)));else ls('rvRet',Math.max(0.8,Math.min(0.97,Math.round((rvRet()+d/100)*100)/100)));rvSetDraw();rvSync()});
 rvSetDraw();
 setInterval(()=>{if(!document.hidden&&!rvOn)rvSync()},60000);
 
-const VER='v78 · 21 déc. 00:05';$('ver').textContent='Version '+VER;try{const d=localStorage.getItem('ldbg');if(d)$('ldbg').textContent='Dernier logo : '+d}catch(e){}try{const d=localStorage.getItem('sdbg');if($('sdbg')&&d)$('sdbg').textContent='Dernière recherche de source : '+d}catch(e){}
+const VER='v79 · 21 déc. 00:20';$('ver').textContent='Version '+VER;try{const d=localStorage.getItem('ldbg');if(d)$('ldbg').textContent='Dernier logo : '+d}catch(e){}try{const d=localStorage.getItem('sdbg');if($('sdbg')&&d)$('sdbg').textContent='Dernière recherche de source : '+d}catch(e){}
 $('upd').onclick=async()=>{$('upd').textContent='Mise à jour…';try{const r=await navigator.serviceWorker.getRegistrations();await Promise.all(r.map(x=>x.unregister()));const k=await caches.keys();await Promise.all(k.map(x=>caches.delete(x)))}catch(e){}location.replace(location.pathname+'?v='+Date.now())};
 if('serviceWorker' in navigator){const had=!!navigator.serviceWorker.controller;navigator.serviceWorker.register('sw.js').catch(()=>{});navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!window.__rl){window.__rl=1;location.reload()}})}
 setTab('home');
