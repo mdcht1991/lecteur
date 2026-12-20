@@ -591,10 +591,11 @@ $('t-set').onclick=openCfg;
 $('cx').onclick=closeCfg;
 $('ksave').onclick=()=>{const v=$('key').value.trim();try{localStorage.setItem('gk',v);for(const k of ['gm2','gv','gm'])localStorage.removeItem(k)}catch(e){}$('kmsg').textContent=v?'Clé enregistrée sur cet appareil.':'Aucune clé saisie.';setTimeout(closeCfg,v?900:0)};
 $('kdel').onclick=()=>{try{localStorage.removeItem('gk');for(const k of ['gm2','gv','gm'])localStorage.removeItem(k)}catch(e){}$('key').value='';$('kmsg').textContent='Clé effacée.';setTimeout(closeCfg,700)};
-const VER='v34 · 20 déc. 12:05';$('ver').textContent='Version '+VER;try{const d=localStorage.getItem('sdbg');if($('sdbg')&&d)$('sdbg').textContent='Dernière recherche de source : '+d}catch(e){}
+const VER='v35 · 20 déc. 12:30';$('ver').textContent='Version '+VER;try{const d=localStorage.getItem('sdbg');if($('sdbg')&&d)$('sdbg').textContent='Dernière recherche de source : '+d}catch(e){}
 $('upd').onclick=async()=>{$('upd').textContent='Mise à jour…';try{const r=await navigator.serviceWorker.getRegistrations();await Promise.all(r.map(x=>x.unregister()));const k=await caches.keys();await Promise.all(k.map(x=>caches.delete(x)))}catch(e){}location.replace(location.pathname+'?v='+Date.now())};
 if('serviceWorker' in navigator){const had=!!navigator.serviceWorker.controller;navigator.serviceWorker.register('sw.js').catch(()=>{});navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!window.__rl){window.__rl=1;location.reload()}})}
 setTab('home');
+(()=>{try{const q=new URLSearchParams(location.search);if(!q.has('text')&&!q.has('title')&&!q.has('url'))return;let t=(q.get('text')||'').trim();const ti=(q.get('title')||'').trim(),u=(q.get('url')||'').trim();if(!t)t=[ti,u].filter(Boolean).join('\n\n');else if(ti&&!t.includes(ti)&&t.length<600)t=ti+'\n\n'+t;history.replaceState({},'',location.pathname);if(!t)return;$('src').value=t;setTimeout(()=>$('go').click(),50)}catch(e){}})();
 store('readwrite').then(st=>{const q=st.openCursor();q.onsuccess=()=>{const c=q.result;if(!c)return drawLib();if(c.value.data&&c.value.data.chapters)c.delete();c.continue()}}).catch(()=>{});
 
 </script></body></html>
