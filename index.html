@@ -36,6 +36,7 @@ textarea::placeholder{color:var(--mut);opacity:.6}
 #out{font:var(--fs,16px)/1.5 var(--ff,Lit,Georgia,serif);animation:in .4s ease}
 p{margin:0;text-align:justify;text-wrap:pretty}p+p{text-indent:17px}
 .w{cursor:pointer;border-radius:5px;transition:background .25s,color .25s}.on{background:#ffe88c}
+#out,#out *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}#out .w.sl{background:#23407A33;border-radius:3px}
 #sel{top:auto;z-index:3;background:var(--fg);color:var(--bg)}
 #pop{position:fixed;z-index:4;left:0;right:0;bottom:0;max-width:640px;margin:auto;max-height:48vh;overflow:auto;background:var(--sheet);backdrop-filter:blur(20px);border-radius:28px 28px 0 0;padding:12px 24px calc(30px + env(safe-area-inset-bottom));box-shadow:0 -1px 0 var(--line),0 -18px 50px #00000024;animation:up .4s cubic-bezier(.2,.8,.2,1)}
 #pop:before{content:"";display:block;width:36px;height:4px;border-radius:2px;background:var(--mut);opacity:.35;margin:0 auto 12px}
@@ -527,6 +528,16 @@ $('out').onclick=e=>{if(!$('pop').hidden&&!String(getSelection())){$('x').click(
 document.addEventListener('selectionchange',()=>{const s=getSelection(),t=String(s).trim();const ok=t&&t.length<2000&&!$('out').hidden&&$('out').contains(s.anchorNode);
 clearTimeout(selT);if(ok){picked={t,c:s.anchorNode.parentElement.closest('p')?.textContent||t};$('sel').hidden=true;if(!$('pop').hidden){$('pop').hidden=true;syncOv()}selT=setTimeout(()=>{const g=getSelection();if(String(g).trim()&&$('out').contains(g.anchorNode)){$('sel').hidden=false;placeSel()}},450)}else selT=setTimeout(()=>$('sel').hidden=true,300)});let selT=0;
 $('sel').onclick=()=>{const s=getSelection();if(s.rangeCount){const r=s.getRangeAt(0);$('out').querySelectorAll('.w').forEach(w=>{if(r.intersectsNode(w))w.classList.add('on')})}$('sel').hidden=true;explain(picked.t,picked.c);getSelection().removeAllRanges()};
+
+(()=>{const o=$('out');let st=null,fired=0;o.addEventListener('contextmenu',e=>e.preventDefault());
+const wAt=(x,y)=>{const e=document.elementFromPoint(x,y);return e&&e.classList&&e.classList.contains('w')&&o.contains(e)?e:null};
+const clr=()=>o.querySelectorAll('.w.sl').forEach(w=>w.classList.remove('sl'));
+const paint=b=>{clr();const p=st.p,ws=[...p.querySelectorAll('.w')],i=ws.indexOf(st.a),j=ws.indexOf(b);if(i<0||j<0)return;st.b=b;for(let k=Math.min(i,j);k<=Math.max(i,j);k++)ws[k].classList.add('sl')};
+o.addEventListener('touchstart',e=>{clr();const w=e.touches.length===1&&wAt(e.touches[0].clientX,e.touches[0].clientY);if(!w){st=null;return}const t=e.touches[0];st={a:w,b:w,p:w.closest('p'),x:t.clientX,y:t.clientY,on:0};st.tm=setTimeout(()=>{if(!st)return;st.on=1;paint(st.a);try{navigator.vibrate&&navigator.vibrate(18)}catch(_){}},380)},{passive:true});
+o.addEventListener('touchmove',e=>{if(!st)return;const t=e.touches[0];if(!st.on){if(Math.hypot(t.clientX-st.x,t.clientY-st.y)>10){clearTimeout(st.tm);st=null}return}if(e.cancelable)e.preventDefault();const w=wAt(t.clientX,t.clientY);if(w&&w.closest('p')===st.p&&w!==st.b)paint(w)},{passive:false});
+o.addEventListener('touchend',e=>{if(!st)return;clearTimeout(st.tm);const s=st;st=null;if(!s.on)return;if(e.cancelable)e.preventDefault();fired=Date.now();const ws=[...s.p.querySelectorAll('.w')],i=ws.indexOf(s.a),j=ws.indexOf(s.b),lo=ws[Math.min(i,j)],hi=ws[Math.max(i,j)];clr();if(!lo||!hi)return;const r=document.createRange();r.setStartBefore(lo);r.setEndAfter(hi);const t=r.toString().trim();for(let k=Math.min(i,j);k<=Math.max(i,j);k++)ws[k].classList.add('on');$('bar').hidden=true;explain(t,s.p.textContent)});
+o.addEventListener('touchcancel',()=>{if(st){clearTimeout(st.tm);st=null;clr()}});
+o.addEventListener('click',e=>{if(Date.now()-fired<700){e.stopImmediatePropagation();e.preventDefault()}},true)})();
 function fmt(el,t){el.textContent='';t=t.replace(/(\p{L})'(?=\p{L})/gu,'$1\u2019');for(const line of t.split('\n')){if(!line.trim())continue;const q=/^>\s*/.test(line),box=document.createElement(q?'blockquote':'div');inline(box,line.replace(/^>\s*/,''));el.append(box)}}
 function inline(el,t){for(const k of t.split(/(\*\*[^*\n]+\*\*|\*[^*\n]+\*)/)){const m=k.match(/^(\*\*?)([^*]+)\1$/);if(!m){el.append(k);continue}const n=document.createElement(m[1]==='**'?'strong':'em');n.textContent=m[2];el.append(n)}}
 let sayAu=null;const sayCache=new Map();
@@ -713,7 +724,7 @@ const once=()=>{removeEventListener('pointerup',once,true);if(bkDue())gUpload(''
 setTimeout(bkAuto,1500);document.addEventListener('visibilitychange',()=>{if(!document.hidden)bkAuto()});
 function bkMerge(j){const arr=Array.isArray(j)?j:j&&j.bank;if(!Array.isArray(arr)){bmsg('Ce fichier n’est pas une sauvegarde de Lumen.');return}let add=0,n=bkNext();for(const x of arr){if(!x||typeof x.term!=='string'||!x.term.trim()||bankFind(x.term))continue;bank.push({term:x.term.trim().slice(0,60),lang:x.lang==='fr'?'fr':'en',fr:String(x.fr||'').slice(0,60),exp:String(x.exp||'').slice(0,400),ex:Array.isArray(x.ex)?x.ex.slice(0,2).map(s=>String(s).slice(0,200)):[],det:String(x.det||'').slice(0,8000),n:n++,v:x.v|0,al:Array.isArray(x.al)?x.al.slice(0,12).map(a=>String(a).slice(0,60)):[]});add++}bankSave();bmsg(add?add+' terme'+(add>1?'s':'')+' récupéré'+(add>1?'s':'')+'.':'Aucun nouveau terme : tout était déjà dans la banque.')}
 
-const VER='v58 · 20 déc. 16:25';$('ver').textContent='Version '+VER;try{const d=localStorage.getItem('sdbg');if($('sdbg')&&d)$('sdbg').textContent='Dernière recherche de source : '+d}catch(e){}
+const VER='v59 · 20 déc. 16:50';$('ver').textContent='Version '+VER;try{const d=localStorage.getItem('sdbg');if($('sdbg')&&d)$('sdbg').textContent='Dernière recherche de source : '+d}catch(e){}
 $('upd').onclick=async()=>{$('upd').textContent='Mise à jour…';try{const r=await navigator.serviceWorker.getRegistrations();await Promise.all(r.map(x=>x.unregister()));const k=await caches.keys();await Promise.all(k.map(x=>caches.delete(x)))}catch(e){}location.replace(location.pathname+'?v='+Date.now())};
 if('serviceWorker' in navigator){const had=!!navigator.serviceWorker.controller;navigator.serviceWorker.register('sw.js').catch(()=>{});navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!window.__rl){window.__rl=1;location.reload()}})}
 setTab('home');
