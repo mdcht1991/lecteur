@@ -41,6 +41,54 @@ p{margin:0;text-align:justify;text-wrap:pretty}p+p{text-indent:17px}
 .here{position:relative;height:0;overflow:visible;z-index:2;pointer-events:none}.here i{position:absolute;left:-16px;right:-16px;height:2px;margin-top:-1px;background:#23407A;box-shadow:0 5px 12px #23407A59}.here b{position:absolute;left:50%;top:1px;transform:translate(-50%,-50%);display:inline-flex;align-items:center;height:22px;padding:0 10px;border-radius:11px;background:#23407A;color:#fff;font:500 12.5px/1 Inter,system-ui,sans-serif;white-space:nowrap;box-shadow:0 3px 9px #23407A66}
 #tlab .tlg{height:24px;width:auto;max-width:170px;object-fit:contain;flex:none}#tlab.haslg .fav{display:none}#tlab.haslg .tt{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .sz .ab{margin-bottom:31px}
+
+.rvcard{cursor:pointer;-webkit-tap-highlight-color:transparent;position:relative;margin:0 0 14px;padding:14px 16px 16px 20px;background:#fff;border:1px solid #e1e2e4;border-radius:16px;box-sizing:border-box}
+.rvcard[hidden]{display:none}.rvcard:active{background:#f7f4ee}
+.rvcard::before{content:"";position:absolute;left:0;top:14px;bottom:14px;width:3px;border-radius:2px;background:#23407A}
+.rvcard .rl{display:block;font:600 12.5px/1 Inter,system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#23407A}
+.rvcard .rvht{margin:9px 0 12px;font:700 17px/1.3 Source,Georgia,serif;color:#1b1a17}
+.rvcard .rvgo{display:inline-flex;align-items:center;justify-content:center;height:31px;padding:0 14.7px;border:0;border-radius:16px;background:#23407A;color:#fff;font:500 15.3px/1 Inter,system-ui,sans-serif;width:auto;margin:0;letter-spacing:0}
+.rvn{display:flex;gap:8px;margin:12px 0 14px}.rvn div{flex:1;display:flex;flex-direction:column;gap:4px}
+.rvn b{font:700 24px/1 Source,Georgia,serif;color:#1b1a17}.rvn span{font:400 13.5px/1.2 Inter,system-ui,sans-serif;color:#5a5852}
+.rvdn{display:none;margin:9px 0 0;font:400 14.9px/1.4 Inter,system-ui,sans-serif;color:#2a2925}
+#rvbk.done .rvn,#rvbk.done .rvgo{display:none}#rvbk.done .rvdn{display:block}#rvbk.done{cursor:default}#rvbk.done:active{background:#fff}
+#bank #rvbk{margin:4px 0 16px}
+#blist .blc{margin-left:8px;font:600 11.5px/1 Inter,system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#23407A;vertical-align:2px}
+#blist .bc .bg.bk2{margin-left:8px;border:1px solid #757678;background:transparent;color:#1b1a17}
+body.rvon{overflow:hidden}
+#rv{position:fixed;inset:0;z-index:30;display:flex;flex-direction:column;background:#F7F4EE;overflow-y:auto;padding:env(safe-area-inset-top) 16px 0;box-sizing:border-box;font-family:Inter,system-ui,sans-serif}
+#rv[hidden]{display:none}
+.rvt{display:flex;align-items:center;gap:4px;min-height:52px}.rvsp{flex:1}
+#rvx{width:44px;height:44px;margin-left:-10px;border:0;background:none;color:#1b1a17;font:400 24px/1 Inter,system-ui,sans-serif;padding:0}
+#rvu,#rvk{height:44px;padding:0 8px;border:0;background:none;color:#23407A;font:500 14.9px/1 Inter,system-ui,sans-serif;letter-spacing:0;width:auto;margin:0}
+.rvc{margin:0 0 6px;text-align:center;font:400 13.5px/1.4 Inter,system-ui,sans-serif;color:#5a5852}
+#rv .rvc{text-align:center!important;text-indent:0}#rv .rvc .cur{font-weight:700;color:#1b1a17;background:none;text-decoration:underline;text-underline-offset:3px}
+#rv .bc{position:relative;padding:14px 16px 14px 20px;background:#fff;border:1px solid #e1e2e4;border-radius:16px}#rv .bc::before{content:"";position:absolute;left:0;top:14px;bottom:14px;width:3px;border-radius:2px;background:#23407A}#rv .bc .bg{border:0;background:#23407A;color:#fff}#rv .bc .bp,#rv .bc .bdt blockquote+div{color:#5a5852}#rv .rve p{text-align:center!important;text-indent:0}#rv .rve{padding:0 8px}
+.rvm{flex:1;display:flex;flex-direction:column;padding:8px 0 16px}
+.rvm.q,.rvm.end{justify-content:center;align-items:center;text-align:center;cursor:pointer}.rvm.end{cursor:default}
+.rvq{margin:0 0 8vh;font:700 30px/1.25 Source,Georgia,serif;color:#1b1a17;overflow-wrap:anywhere;padding:0 8px}
+.rvm .bc{margin:6px 0 0;cursor:pointer}
+.rve h2{margin:0 0 10px;font:700 19.7px/1.3 Inter,system-ui,sans-serif;color:#1b1a17}
+.rve p{margin:0 0 6px;font:400 15.3px/1.45 Inter,system-ui,sans-serif;color:#2a2925}.rve .rvs{color:#1b1a17;font-weight:500}
+.rvb{position:sticky;bottom:0;display:flex;justify-content:center;padding:12px 0 calc(16px + env(safe-area-inset-bottom));background:#F7F4EE}
+.rvb button{display:inline-flex;align-items:center;justify-content:center;height:31px;padding:0 14.7px;border:0;border-radius:16px;background:#23407A;color:#fff;font:500 15.3px/1 Inter,system-ui,sans-serif;letter-spacing:0;width:auto;margin:0}
+.rvg{display:flex;gap:8px;width:100%}.rvgc{flex:1;display:flex;flex-direction:column;align-items:stretch;gap:6px}
+.rvd{text-align:center;font:400 13px/1 Inter,system-ui,sans-serif;color:#5a5852}
+.rvg button{width:100%;padding:0}.rvg button.rva{background:transparent;border:1px solid #757678;color:#1b1a17}
+#rdlg{position:fixed;inset:0;z-index:45;display:grid;place-items:center;padding:24px;background:rgba(20,18,12,.32)}
+#rdlg[hidden]{display:none}
+#rdlg .dc{width:100%;max-width:340px;box-sizing:border-box;padding:20px 20px 18px;background:#fffdf9;border-radius:16px;font-family:Inter,system-ui,sans-serif}
+#rdlg p{margin:0 0 18px;font:400 15.3px/1.45 Inter,system-ui,sans-serif;color:#1b1a17;text-align:left}
+#rdlg p.rdh{margin:0 0 6px;font:700 17px/1.3 Inter,system-ui,sans-serif}
+#rdlg .brow{justify-content:flex-end}
+#rdlg button{display:inline-flex;align-items:center;justify-content:center;height:31px;padding:0 14.7px;border-radius:16px;font:500 15.3px/1 Inter,system-ui,sans-serif;letter-spacing:0;margin:0;width:auto}
+#rdno{border:1px solid #757678;background:transparent;color:#1b1a17}#rdok{border:0;background:#1b1a17;color:#f7f4ee}
+#cfg{max-height:88vh;overflow-y:auto}
+#cfg .rvset{margin:18px 0 14px;padding-top:16px;border-top:1px solid #e1e2e4}
+#cfg .rvsr{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;font:400 15.3px/1.3 Inter,system-ui,sans-serif;color:#1b1a17}
+#cfg .stp{display:flex;align-items:center;gap:6px;flex:none}
+#cfg .stp button{display:inline-flex;align-items:center;justify-content:center;width:40px;height:31px;padding:0;border:1px solid #757678;border-radius:16px;background:none;color:#1b1a17;font:500 17px/1 Inter,system-ui,sans-serif;margin:0}
+#cfg .stp output{min-width:48px;text-align:center;font:600 15.3px/1 Inter,system-ui,sans-serif;color:#1b1a17}
 #sel{top:auto;z-index:3;background:var(--fg);color:var(--bg)}
 #pop{position:fixed;z-index:4;left:0;right:0;bottom:0;max-width:640px;margin:auto;max-height:48vh;overflow:auto;background:var(--sheet);backdrop-filter:blur(20px);border-radius:28px 28px 0 0;padding:12px 24px calc(30px + env(safe-area-inset-bottom));box-shadow:0 -1px 0 var(--line),0 -18px 50px #00000024;animation:up .4s cubic-bezier(.2,.8,.2,1)}
 #pop:before{content:"";display:block;width:36px;height:4px;border-radius:2px;background:var(--mut);opacity:.35;margin:0 auto 12px}
@@ -312,13 +360,16 @@ svg.ic{stroke-width:1.5}.hi svg.ic{stroke-width:1.6}.abar svg,#sbox svg,#tabs sv
 <div id="sbox"><svg class="ic" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/></svg><input id="q" type="search" placeholder="Rechercher dans ma bibliothèque" aria-label="Rechercher un livre"></div>
 <div id="chips" role="group" aria-label="Filtrer"><button data-c="all" class="on" aria-pressed="true">Tous</button><button data-c="cur" aria-pressed="false">En cours</button><button data-c="done" aria-pressed="false">Terminés</button></div>
 <div id="lib" class="shelf"></div>
-<section id="arts"><div class="gband"></div><div class="asec"><h2>Lire un article</h2><p class="asub">Copiez un article, puis touchez un mot pour le comprendre.</p><div id="resume" class="rcard" role="button" tabindex="0" hidden><span class="rl">En cours</span><p class="rt" id="rt"></p><p class="rm" id="rm"></p><button id="rbtn" type="button">Reprendre</button></div><button id="paste" type="button">Coller et lire l’article</button><p id="pmsg" role="status"></p><div id="typing" hidden><textarea id="src" aria-label="Votre texte" placeholder="Collez ou saisissez votre texte ici. Ensuite, touchez un mot, ou sélectionnez une expression, pour la comprendre."></textarea><button id="go" type="button">Lire l’article</button></div></div></section>
+<section id="arts"><div class="gband"></div><div class="asec"><h2>Lire un article</h2><p class="asub">Copiez un article, puis touchez un mot pour le comprendre.</p><div id="rvh" class="rvcard" role="button" tabindex="0" hidden><span class="rl">À réviser</span><p class="rvht" id="rvht"></p><button class="rvgo" type="button" tabindex="-1">Réviser</button></div><div id="resume" class="rcard" role="button" tabindex="0" hidden><span class="rl">En cours</span><p class="rt" id="rt"></p><p class="rm" id="rm"></p><button id="rbtn" type="button">Reprendre</button></div><button id="paste" type="button">Coller et lire l’article</button><p id="pmsg" role="status"></p><div id="typing" hidden><textarea id="src" aria-label="Votre texte" placeholder="Collez ou saisissez votre texte ici. Ensuite, touchez un mot, ou sélectionnez une expression, pour la comprendre."></textarea><button id="go" type="button">Lire l’article</button></div></div></section>
 <section id="bank" hidden>
+<div id="rvbk" class="rvcard" role="button" tabindex="0" hidden><span class="rl">Révisions du jour</span><div class="rvn"><div><b id="rvn1">0</b><span>Nouvelles</span></div><div><b id="rvn2">0</b><span>En cours</span></div><div><b id="rvn3">0</b><span>À revoir</span></div></div><p class="rvdn" id="rvdone"></p><button class="rvgo" type="button" tabindex="-1">Réviser</button></div>
 <div id="bchips" role="group" aria-label="Langue"><button id="bc-en" data-l="en" class="on" aria-pressed="true">Anglais</button><button id="bc-fr" data-l="fr" aria-pressed="false">Français</button></div>
 <div id="bsbox"><svg class="ic" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/></svg><input id="bq" type="search" placeholder="Rechercher dans ma banque" aria-label="Rechercher un terme"></div>
 <div id="blist"></div>
 <div id="bsave" hidden><h2>Sauvegarde</h2><p class="asub" id="binfo"></p><div class="brow"><button id="bexp" type="button">Sauvegarder</button><button id="bimp" type="button">Importer</button></div><p id="bmsg" role="status"></p><input id="bfile" type="file" accept=".json,application/json" hidden></div>
 </section>
+<div id="rv" hidden role="dialog" aria-label="Révisions"><div class="rvt"><button id="rvx" type="button" aria-label="Fermer les révisions">←</button><span class="rvsp"></span><button id="rvu" type="button">Annuler</button><button id="rvk" type="button">Je le connais</button></div><p id="rvc" class="rvc"></p><div id="rvm" class="rvm"></div><div id="rvb" class="rvb"></div></div>
+<div id="rdlg" hidden role="dialog" aria-modal="true" aria-labelledby="rdt"><div class="dc"><p id="rdt" class="rdh"></p><p id="rdd"></p><div class="brow"><button id="rdno" type="button">Continuer</button><button id="rdok" type="button">Nouvelle explication</button></div></div></div>
 <div id="bdlg" hidden role="dialog" aria-modal="true" aria-labelledby="bdt"><div class="dc"><p id="bdt"></p><div class="brow"><button id="bdno" type="button">Annuler</button><button id="bdok" type="button">Supprimer</button></div></div></div>
 
 </div>
@@ -328,7 +379,7 @@ svg.ic{stroke-width:1.5}.hi svg.ic{stroke-width:1.6}.abar svg,#sbox svg,#tabs sv
 <div id="bnav"><button id="prv2" hidden>‹ Précédent</button><button id="next" hidden>Suivant ›</button></div>
 <button id="sel" class="act" hidden>Expliquer la sélection</button>
 <div id="pop" hidden><button id="x" aria-label="Fermer">✕</button><div id="in"><div id="th"><button id="say" type="button" aria-label="Écouter la prononciation"><svg viewBox="0 0 24 24" width="31" height="31" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3.2L12 5.6v12.8l-4.8-3.9H4z" fill="currentColor" fill-opacity=".12"/><path d="M15.4 9.2a3.9 3.9 0 0 1 0 5.6"/><path d="M18 6.9a7.4 7.4 0 0 1 0 10.2"/></svg></button><b id="term"></b><button id="sv" type="button" aria-pressed="false" aria-label="Garder dans la banque" hidden><svg viewBox="0 0 24 24" width="31" height="31" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.2 4.6h9.6a1 1 0 0 1 1 1V20L12 15.9 6.2 20V5.6a1 1 0 0 1 1-1z"/></svg></button></div><div id="def" aria-live="polite"></div></div></div>
-<div id="cfg" hidden role="dialog" aria-label="Réglages des explications"><button id="cx" aria-label="Fermer">✕</button><b>Explications avec Gemini (gratuit)</b><p>Collez votre clé Google AI Studio. Sans clé, l’application affiche un dictionnaire gratuit.</p><input id="key" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Clé API Gemini" aria-label="Clé API Gemini"><div class="row"><button id="ksave">Enregistrer</button><button id="kdel">Effacer</button></div><p id="kmsg" role="status" style="margin:0"></p><button id="upd" type="button" style="margin:14px 0 4px;width:100%;height:44px;border:1.5px solid #8d887c;border-radius:22px;background:none;font:600 15px Inter,system-ui,sans-serif;color:#1b1a17">Recharger la dernière version</button><small id="ver"></small><p id="ldbg" style="font-size:12px;line-height:1.4;color:var(--mut);margin:6px 0 0"></p><p id="sdbg" style="font-size:12px;line-height:1.4;color:var(--mut);margin:6px 0 0;word-break:break-word"></p><a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Créer une clé gratuite ↗</a><small>La clé reste sur cet appareil et n’est envoyée qu’à Google. Sur l’offre gratuite de l’API Gemini, Google peut utiliser les extraits envoyés pour améliorer ses produits.</small></div>
+<div id="cfg" hidden role="dialog" aria-label="Réglages des explications"><button id="cx" aria-label="Fermer">✕</button><b>Explications avec Gemini (gratuit)</b><p>Collez votre clé Google AI Studio. Sans clé, l’application affiche un dictionnaire gratuit.</p><input id="key" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Clé API Gemini" aria-label="Clé API Gemini"><div class="row"><button id="ksave">Enregistrer</button><button id="kdel">Effacer</button></div><p id="kmsg" role="status" style="margin:0"></p><div class="rvset"><b>Révisions</b><div class="rvsr"><span>Nouvelles cartes par jour</span><div class="stp"><button type="button" data-k="n" data-d="-1" aria-label="Moins">−</button><output id="rvsn"></output><button type="button" data-k="n" data-d="1" aria-label="Plus">+</button></div></div><div class="rvsr"><span>Rétention visée</span><div class="stp"><button type="button" data-k="r" data-d="-1" aria-label="Moins">−</button><output id="rvsr"></output><button type="button" data-k="r" data-d="1" aria-label="Plus">+</button></div></div></div><button id="upd" type="button" style="margin:14px 0 4px;width:100%;height:44px;border:1.5px solid #8d887c;border-radius:22px;background:none;font:600 15px Inter,system-ui,sans-serif;color:#1b1a17">Recharger la dernière version</button><small id="ver"></small><p id="ldbg" style="font-size:12px;line-height:1.4;color:var(--mut);margin:6px 0 0"></p><p id="sdbg" style="font-size:12px;line-height:1.4;color:var(--mut);margin:6px 0 0;word-break:break-word"></p><a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Créer une clé gratuite ↗</a><small>La clé reste sur cet appareil et n’est envoyée qu’à Google. Sur l’offre gratuite de l’API Gemini, Google peut utiliser les extraits envoyés pour améliorer ses produits.</small></div>
 <div id="ovl" hidden></div>
 <div id="aa" hidden role="dialog" aria-label="Affichage"><div class="grab"></div><h3>Affichage</h3>
 <span class="lab">Police</span>
@@ -339,7 +390,7 @@ svg.ic{stroke-width:1.5}.hi svg.ic{stroke-width:1.6}.abar svg,#sbox svg,#tabs sv
 <div class="seg3"><button data-m="auto">Auto</button><button data-m="fr">Français</button><button data-m="en">English</button></div><p class="hint" id="lmh"></p>
 <span class="lab">Fond</span>
 <div class="bgs"><button data-t="ivory">Ivoire</button><button data-t="white">Blanc</button><button data-t="night">Nuit</button></div></div>
-</main><script>
+</main><script src="fsrs.umd.js"></script><script>
 /*!
 
 JSZip v3.10.1 - A JavaScript class for generating and reading zip files
@@ -417,7 +468,7 @@ $('src').value='';try{localStorage.removeItem('t')}catch(e){}
 var touched=new Set();
 let rd=false,skip=0,ov=0;
 /* une entrée d'historique par panneau ouvert (fenêtres d'explication empilées, réglages, sommaire), créée au moment du toucher */
-function want(){return(bkSv?1:0)+($('bdlg').hidden?0:1)+($('pop').hidden?0:1+phist.length)+($('cfg').hidden?0:1)+($('aa').hidden?0:1)+($('toc').hidden?0:1)}
+function want(){return(rvOn?1:0)+($('rdlg').hidden?0:1)+(bkSv?1:0)+($('bdlg').hidden?0:1)+($('pop').hidden?0:1+phist.length)+($('cfg').hidden?0:1)+($('aa').hidden?0:1)+($('toc').hidden?0:1)}
 function syncOv(){const w=want();if(w>ov){while(ov<w){history.pushState({o:1},'');ov++}}else if(w<ov){const n=ov-w;ov=w;skip++;history.go(-n)}}
 function closeCfg(){$('cfg').hidden=true;syncOv()}
 function applyTheme(on){for(const n of ['ivory','white','night'])document.body.classList.toggle('th-'+n,on&&th===n)}
@@ -517,6 +568,8 @@ $('edit').onclick=home;
 /* bouton Retour du téléphone : ferme d'abord les panneaux ouverts, puis revient à l'accueil */
 addEventListener('popstate',()=>{if(skip>0){skip--;return}
 if(ov>0){ov--;
+if(!$('rdlg').hidden){$('rdlg').hidden=true;rvNext();return}
+if(rvOn&&$('pop').hidden){rvHide();return}
 if(!$('bdlg').hidden){$('bdlg').hidden=true;bkDel=null;return}
 if(bkSv&&$('pop').hidden){bkSv=false;setTab('bank');return}
 if(!$('pop').hidden){if(phist.length){pbk.onclick();return}ctl&&ctl.abort();$('pop').hidden=true;return}
@@ -626,7 +679,7 @@ const ic=new Map(),getInfo=b=>{if(!ic.has(b.k))ic.set(b.k,info(b.data).catch(()=
 let tab='home';
 async function openBook(k,data){key=k;await load(data,place(k));if(k==='last'){const w0=await store('readwrite');key=bookTitle||'Mon livre';w0.put({data,title:key},key);w0.delete('last');mark()}}
 let chip='all',sortm='recent';
-function setTab(t){tab=t;try{drawResume()}catch(e){}const home=t==='home',bk=t==='bank';$('arts').hidden=!home;$('hsort').hidden=t!=='lib';$('hbk').hidden=!bk||bkSv;if(!bk&&(bkSv||!$('bdlg').hidden)){bkSv=false;$('bdlg').hidden=true;syncOv()}['sbox','chips','lib'].forEach(i=>$(i).hidden=bk);$('bank').hidden=!bk;$('ttl').textContent=home?'Home':bk?'Banque':'Bibliothèque';$('t-home').classList.toggle('on',home);$('t-lib').classList.toggle('on',t==='lib');$('t-bank').classList.toggle('on',bk);scrollTo(0,0);if(bk)drawBank();else drawLib()}
+function setTab(t){tab=t;try{drawResume()}catch(e){}const home=t==='home',bk=t==='bank';$('arts').hidden=!home;$('hsort').hidden=t!=='lib';$('hbk').hidden=!bk||bkSv;if(!bk&&(bkSv||!$('bdlg').hidden)){bkSv=false;$('bdlg').hidden=true;syncOv()}['sbox','chips','lib'].forEach(i=>$(i).hidden=bk);$('bank').hidden=!bk;$('ttl').textContent=home?'Home':bk?'Banque':'Bibliothèque';$('t-home').classList.toggle('on',home);$('t-lib').classList.toggle('on',t==='lib');$('t-bank').classList.toggle('on',bk);scrollTo(0,0);if(bk)drawBank();else drawLib();rvSync()}
 function svgPlus(){const s=document.createElementNS('http://www.w3.org/2000/svg','svg');s.setAttribute('viewBox','0 0 24 24');s.setAttribute('class','ic');const p=document.createElementNS('http://www.w3.org/2000/svg','path');p.setAttribute('d','M12 5v14M5 12h14');s.append(p);return s}
 async function drawLib(){try{const st=await store('readonly'),ks=st.getAllKeys(),vs=st.getAll();vs.onsuccess=()=>{
 const num=s=>{try{return +localStorage.getItem(s)||0}catch(e){return 0}},el=(tag,c,t)=>{const x=document.createElement(tag);if(c)x.className=c;if(t!=null)x.textContent=t;return x};
@@ -650,7 +703,7 @@ if(isPRlink(t))return show('Ceci n’est que le titre et le lien PressReader. Ou
 if(t.length<40||/^https?:\/\/\S+$/.test(t))return show('Le texte copié est trop court ou n’est qu’un lien. Copiez l’article lui-même, ou collez-le ici.');
 $('pmsg').textContent='';$('typing').hidden=true;$('src').value=t;$('go').click()};
 /* ===== réglages : clé Gemini ===== */
-function openCfg(){ctl&&ctl.abort();$('pop').hidden=true;$('kmsg').textContent='';$('cfg').hidden=false;syncOv();$('key').value=gkey()}
+function openCfg(){ctl&&ctl.abort();$('pop').hidden=true;$('kmsg').textContent='';$('cfg').hidden=false;syncOv();$('key').value=gkey();try{rvSetDraw()}catch(e){}}
 $('t-set').onclick=openCfg;
 $('cx').onclick=closeCfg;
 $('ksave').onclick=()=>{const v=$('key').value.trim();try{localStorage.setItem('gk',v);for(const k of ['gm2','gv','gm'])localStorage.removeItem(k)}catch(e){}$('kmsg').textContent=v?'Clé enregistrée sur cet appareil.':'Aucune clé saisie.';setTimeout(closeCfg,v?900:0)};
@@ -658,7 +711,7 @@ $('kdel').onclick=()=>{try{localStorage.removeItem('gk');for(const k of ['gm2','
 /* ===== banque de termes ===== */
 let bkCur=null,bkArg=null,bkLang='en',bkQ='',bkRun=false,bkSv=false,bkOpenT=null,bkDel=null,bkDetT=null,bkLive='',bkDetErr='',bkCtl=null;const bkTried=new Set();
 let bank=[];try{bank=JSON.parse(localStorage.getItem('bank')||'[]');if(!Array.isArray(bank))bank=[]}catch(e){bank=[]}
-const bankSave=()=>{try{localStorage.setItem('bank',JSON.stringify(bank.map(({term,lang,fr,exp,ex,det,n,v,al})=>({term,lang,fr,exp,ex,det,n,v,al}))))}catch(e){}};
+const bankSave=()=>{try{localStorage.setItem('bank',JSON.stringify(bank.map(({term,lang,fr,exp,ex,det,n,v,al,s})=>({term,lang,fr,exp,ex,det,n,v,al,s}))))}catch(e){}};
 const bkN=x=>String(x||'').toLowerCase().replace(/[’]/g,"'").replace(/\s+/g,' ').trim(),bankFind=t=>bank.find(e=>bkN(e.term)===bkN(t)||(e.al||[]).some(a=>bkN(a)===bkN(t))),bkNext=()=>bank.reduce((m,x)=>Math.max(m,x.n||0),0)+1;
 const wc=s=>(String(s||'').trim().match(/\S+/g)||[]).length;
 const cardOk=c=>!!c&&wc(c.exp)>=15&&wc(c.exp)<=20&&c.ex.length===2&&c.ex.every(x=>wc(x)>=8&&wc(x)<=13);
@@ -697,14 +750,14 @@ catch(x){if(me!==bkCtl||(x&&x.name==='AbortError'))return;bkDetErr=x&&x.code==='
 if(tab==='bank'&&bkDetT===e)drawBank()}
 function drawBank(){const root=$('blist'),el=(tag,c,t)=>{const x=document.createElement(tag);if(c)x.className=c;if(t!=null)x.textContent=t;return x};root.textContent='';
 const cnt=l=>bank.filter(e=>e.lang===l).length;$('bc-en').textContent='Anglais ('+cnt('en')+')';$('bc-fr').textContent='Français ('+cnt('fr')+')';[['en',$('bc-en')],['fr',$('bc-fr')]].forEach(([l,b])=>{b.classList.toggle('on',bkLang===l);b.setAttribute('aria-pressed',bkLang===l)});
-['bchips','bsbox','blist'].forEach(i=>$(i).hidden=bkSv);$('bsave').hidden=!bkSv;
+['bchips','bsbox','blist'].forEach(i=>$(i).hidden=bkSv);rvSync();$('bsave').hidden=!bkSv;
 const q=bkN(bkQ);let list=bank.filter(e=>e.lang===bkLang&&(!q||bkN(e.term).includes(q))).sort((a,b)=>(b.n||0)-(a.n||0));
 if(!list.length)root.append(el('p','bmt',q?'Aucun terme ne correspond.':(cnt(bkLang)?'':'Aucun terme pour l’instant. Dans une explication, touchez le signet pour garder un terme.')));
 for(const e of list){const open=bkOpenT===e;let node;
-if(!open){node=el('button','br',e.term);node.type='button';node.onclick=()=>{if(lpFired())return;bkOpenT=e;bkDetT=null;drawBank();const c=root.querySelector('.bc');if(c)c.scrollIntoView({behavior:'smooth',block:'start'})}}
+if(!open){node=el('button','br',e.term);if(e.s&&e.s.lc)node.append(el('span','blc','Difficile'));node.type='button';node.onclick=()=>{if(lpFired())return;bkOpenT=e;bkDetT=null;drawBank();const c=root.querySelector('.bc');if(c)c.scrollIntoView({behavior:'smooth',block:'start'})}}
 else{node=el('article','bc');const h=el('div','bh');h.append(el('b','bt',e.term));if(e.fr)h.append(el('span','bf',e.fr));node.append(h);node.onclick=()=>{if(lpFired())return;if(bkDetT===e){bkDetT=null;drawBank();const c=$('blist').querySelector('.bc');if(c&&c.getBoundingClientRect().top<0)c.scrollIntoView({behavior:'smooth',block:'start'});return}bkOpenT=null;bkDetT=null;drawBank()};
 if(bkDetT===e){const d=el('div','bdt');d.id='bkdet';const t=e.det||bkLive;if(t)fmt(d,t);else d.append(el('p','bp',bkDetErr||'Préparation de l’explication détaillée…'));node.append(d)}
-else if(e.exp){node.append(el('p','be',e.exp));const ul=el('ul','bl');e.ex.forEach(s=>ul.append(el('li','',s)));node.append(ul);const d=el('button','bg','Détail');d.type='button';d.onclick=ev=>{ev.stopPropagation();if(!lpFired())bkDetail(e)};node.append(d)}
+else if(e.exp){node.append(el('p','be',e.exp));const ul=el('ul','bl');e.ex.forEach(s=>ul.append(el('li','',s)));node.append(ul);const d=el('button','bg','Détail');d.type='button';d.onclick=ev=>{ev.stopPropagation();if(!lpFired())bkDetail(e)};node.append(d);const kn=!!(e.s&&e.s.k),k=el('button','bg bk2',kn?'Réviser à nouveau':'Je le connais');k.type='button';k.onclick=ev=>{ev.stopPropagation();if(lpFired())return;rvKnow(e,!kn);drawBank()};node.append(k)}
 else{node.append(el('p','bp',e.busy?'Création de la fiche…':e.err==='nokey'?'Ajoutez une clé Gemini dans Réglages pour créer la fiche.':'La fiche sera créée dès que Gemini répondra.'));if(!e.busy){const r=el('button','bg','Créer la fiche');r.type='button';r.onclick=ev=>{ev.stopPropagation();if(lpFired())return;bkTried.add(e);ensureCard(e,'')};node.append(r)}}}
 lpBind(node,()=>bkAskDel(e));root.append(node)}
 bkInfo();
@@ -717,7 +770,7 @@ const ls=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);if(v===null
 let gisP=null;const gis=()=>gisP||(gisP=new Promise((ok,ko)=>{if(window.google&&google.accounts&&google.accounts.oauth2)return ok();const sc=document.createElement('script');sc.src='https://accounts.google.com/gsi/client';sc.async=true;sc.onload=()=>ok();sc.onerror=()=>{gisP=null;ko(new Error('gis'))};document.head.append(sc)}));
 function gTok(prompt){const t=ls('gdTok'),x=+ls('gdExp')||0;if(t&&Date.now()<x-60000)return Promise.resolve(t);return gis().then(()=>new Promise((ok,ko)=>{const c=google.accounts.oauth2.initTokenClient({client_id:GCID,scope:GSCOPE,callback:r=>{if(r&&r.access_token){ls('gdTok',r.access_token);ls('gdExp',Date.now()+(+r.expires_in||3600)*1000);ls('gd','1');ok(r.access_token)}else ko(new Error((r&&r.error)||'auth'))},error_callback:e=>ko(new Error((e&&e.type)||'auth'))});c.requestAccessToken({prompt})}))}
 let gdKeys=[];const bkPos=()=>{const o={};for(const k of gdKeys){const e={};for(const p of PK){const v=ls(p+k);if(v!=null)e[p]=v}o[k]=e}return o};
-const bkJson=()=>JSON.stringify({app:'lumen',v:2,books:gdKeys,pos:bkPos(),bank:bank.map(({term,lang,fr,exp,ex,det,n,v,al})=>({term,lang,fr,exp,ex,det,n,v,al}))});
+const bkJson=()=>JSON.stringify({app:'lumen',v:3,books:gdKeys,pos:bkPos(),bank:bank.map(({term,lang,fr,exp,ex,det,n,v,al,s})=>({term,lang,fr,exp,ex,det,n,v,al,s})),log:rvLog()});
 const bkHash=s=>{let h=0;for(let i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))|0;return String(h)};
 async function gFetch(u,o,tok){const r=await fetch(u,{...o,headers:{...(o&&o.headers||{}),Authorization:'Bearer '+tok}});if(r.status===401){ls('gdTok',null);throw new Error('401')}return r}
 const allBooks=()=>store('readonly').then(st=>new Promise(ok=>{const ks=st.getAllKeys(),vs=st.getAll();vs.onsuccess=()=>ok(ks.result.map((k,n)=>({k,v:vs.result[n]})));vs.onerror=()=>ok([])})).catch(()=>[]);
@@ -750,9 +803,90 @@ bmsg(terms+(nb?' '+nb+' livre'+(nb>1?'s':'')+' récupéré'+(nb>1?'s':'')+'.':''
 async function bkAuto(){gdKeys=await bookKeys();if(!bkDue())return;const t=ls('gdTok'),x=+ls('gdExp')||0;if(t&&Date.now()<x-60000){gUpload('').then(()=>{if(tab==='bank')bkInfo()}).catch(()=>{});return}
 const once=()=>{removeEventListener('pointerup',once,true);if(bkDue())gUpload('').then(()=>{if(tab==='bank')bkInfo()}).catch(()=>{})};addEventListener('pointerup',once,true)}
 setTimeout(bkAuto,1500);document.addEventListener('visibilitychange',()=>{if(!document.hidden)bkAuto()});
-function bkMerge(j){const arr=Array.isArray(j)?j:j&&j.bank;if(!Array.isArray(arr)){bmsg('Ce fichier n’est pas une sauvegarde de Lumen.');return}let add=0,n=bkNext();for(const x of arr){if(!x||typeof x.term!=='string'||!x.term.trim()||bankFind(x.term))continue;bank.push({term:x.term.trim().slice(0,60),lang:x.lang==='fr'?'fr':'en',fr:String(x.fr||'').slice(0,60),exp:String(x.exp||'').slice(0,400),ex:Array.isArray(x.ex)?x.ex.slice(0,2).map(s=>String(s).slice(0,200)):[],det:String(x.det||'').slice(0,8000),n:n++,v:x.v|0,al:Array.isArray(x.al)?x.al.slice(0,12).map(a=>String(a).slice(0,60)):[]});add++}bankSave();bmsg(add?add+' terme'+(add>1?'s':'')+' récupéré'+(add>1?'s':'')+'.':'Aucun nouveau terme : tout était déjà dans la banque.')}
+function bkMerge(j){const arr=Array.isArray(j)?j:j&&j.bank;if(!Array.isArray(arr)){bmsg('Ce fichier n’est pas une sauvegarde de Lumen.');return}let add=0,upd=0,n=bkNext();const okS=s=>s&&typeof s==='object'&&!Array.isArray(s)?s:null;for(const x of arr){if(!x||typeof x.term!=='string'||!x.term.trim())continue;const f=bankFind(x.term);if(f){const xs=okS(x.s);if(xs&&(+xs.u||0)>(+(f.s&&f.s.u)||0)){f.s=xs;upd++}continue}bank.push({s:okS(x.s)||undefined,term:x.term.trim().slice(0,60),lang:x.lang==='fr'?'fr':'en',fr:String(x.fr||'').slice(0,60),exp:String(x.exp||'').slice(0,400),ex:Array.isArray(x.ex)?x.ex.slice(0,2).map(s=>String(s).slice(0,200)):[],det:String(x.det||'').slice(0,8000),n:n++,v:x.v|0,al:Array.isArray(x.al)?x.al.slice(0,12).map(a=>String(a).slice(0,60)):[]});add++}if(j&&Array.isArray(j.log)){const lg=rvLog(),k=new Set(lg.map(r=>r[0]+'|'+r[2]));for(const r of j.log)if(Array.isArray(r)&&!k.has(r[0]+'|'+r[2])){lg.push(r);k.add(r[0]+'|'+r[2])}lg.sort((a,b)=>a[2]-b[2]);rvLogSave(lg)}bankSave();rvSync();bmsg((add?add+' terme'+(add>1?'s':'')+' récupéré'+(add>1?'s':'')+'.':'Aucun nouveau terme : tout était déjà dans la banque.')+(upd?' Progression des révisions mise à jour pour '+upd+' terme'+(upd>1?'s':'')+'.':''))}
+/* ===== Révisions : cartes de la Banque, algorithme FSRS comme dans Anki ===== */
+const RV={steps:['1m','10m'],rsteps:['10m'],maxRev:200,dayH:4,ahead:20*60e3,leech:8};
+const rvNew=()=>{const v=ls('rvNew');return v!=null&&v!==''&&Number.isFinite(+v)?Math.max(0,Math.min(100,+v)):10};
+const rvRet=()=>{const v=+ls('rvRet');return v>=0.7&&v<=0.99?v:0.9};
+let rvF=null,rvFk='';
+function rvFsrs(){const k=String(rvRet());if(!rvF||rvFk!==k){rvFk=k;rvF=FSRS.fsrs(FSRS.generatorParameters({request_retention:rvRet(),maximum_interval:36500,enable_fuzz:true,enable_short_term:true,learning_steps:RV.steps,relearning_steps:RV.rsteps}))}return rvF}
+const rvDay=t=>{const d=new Date(+t-RV.dayH*3600e3);return Math.round(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5)};
+function rvCnt(){let c={};try{c=JSON.parse(ls('rvDay')||'{}')}catch(e){}const td=rvDay(Date.now());if(c.d!==td)c={d:td,nw:0,rv:0};return c}
+const rvCntSave=c=>ls('rvDay',JSON.stringify(c));
+const rvOk=e=>!!(e&&e.exp)&&!(e.s&&e.s.k);
+const rvSt=e=>e.s&&e.s.c?(+e.s.c.state||0):0;
+const rvDue=e=>+new Date(e.s.c.due);
+function rvQueues(now){now=now||Date.now();const td=rvDay(now),c=rvCnt(),L=[],R=[],N=[];
+for(const e of bank){if(!rvOk(e))continue;const st=rvSt(e);if(!st){N.push(e);continue}if(rvDay(rvDue(e))>td)continue;(st===2?R:L).push(e)}
+N.sort((a,b)=>(a.n||0)-(b.n||0));R.sort((a,b)=>rvDue(a)-rvDue(b));L.sort((a,b)=>rvDue(a)-rvDue(b));
+const rq=R.slice(0,Math.max(0,RV.maxRev-c.rv)),nl=Math.max(0,Math.min(rvNew()-c.nw,RV.maxRev-c.rv-rq.length));return{L,R:rq,N:N.slice(0,nl),all:N.length}}
+/* journal de chaque réponse : [terme, bouton 1-4, date, état avant] */
+function rvLog(){try{const a=JSON.parse(ls('rvLog')||'[]');return Array.isArray(a)?a:[]}catch(e){return[]}}
+function rvLogSave(a){if(a.length>20000)a=a.slice(-20000);ls('rvLog',JSON.stringify(a))}
+/* blocs de la Banque et de l'Accueil */
+function rvNextDay(){const td=rvDay(Date.now());let best=null;const all=bank.filter(rvOk);if(all.some(e=>!rvSt(e)))best=td+1;for(const e of all){if(!rvSt(e))continue;const d=rvDay(rvDue(e));if(d>td&&(best==null||d<best))best=d}return best==null?null:best-td}
+const rvWhen=n=>n==null?'':n===1?'demain':'dans '+n+' jours';
+function rvSync(){try{const q=rvQueues(),n=q.L.length+q.R.length+q.N.length,any=bank.some(rvOk);
+const b=$('rvbk');b.hidden=!any||bkSv||tab!=='bank';$('rvn1').textContent=q.N.length;$('rvn2').textContent=q.L.length;$('rvn3').textContent=q.R.length;
+b.classList.toggle('done',!n);const w=rvWhen(rvNextDay());$('rvdone').textContent='Rien à réviser aujourd’hui'+(w?' · Prochaine révision '+w:'');
+const h=$('rvh');h.hidden=!n;$('rvht').textContent=n+' carte'+(n>1?'s':'')+' aujourd’hui'}catch(e){}}
+/* écran de révision */
+let rvOn=false,rvCur=null,rvShow=false,rvPrev=null,rvUndo=[],rvStat={n:0,ok:0,t0:0},rvMode='',rvLast=null,rvDetE=null,rvTm=0,rvQ=null;
+function rvOpen(){if(rvOn)return;bkOpenT=null;bkDetT=null;rvOn=true;rvUndo=[];rvStat={n:0,ok:0,t0:Date.now()};rvLast=null;rvDetE=null;$('rv').hidden=false;document.body.classList.add('rvon');syncOv();rvNext()}
+function rvHide(){clearTimeout(rvTm);rvOn=false;rvCur=null;$('rv').hidden=true;$('rdlg').hidden=true;document.body.classList.remove('rvon');rvSync();if(tab==='bank')drawBank()}
+function rvClose(){rvHide();syncOv()}
+function rvPick(q,now){const nl=a=>a.length>1&&a[0]===rvLast?a.slice(1).concat(a[0]):a;
+const l=nl(q.L.filter(e=>rvDue(e)<=now));if(l.length)return l[0];const R=nl(q.R),N=nl(q.N);
+if(R.length&&N.length){const k=Math.max(1,Math.round(R.length/N.length));return rvStat.n%(k+1)===k?N[0]:R[0]}
+if(R.length)return R[0];if(N.length)return N[0];const la=nl(q.L.filter(e=>rvDue(e)<=now+RV.ahead));return la[0]||null}
+function rvNext(){clearTimeout(rvTm);const now=Date.now();rvQ=rvQueues(now);rvCur=rvPick(rvQ,now);rvShow=false;rvMode='';rvDetE=null;rvPrev=null;if(rvCur)rvLast=rvCur;rvDraw();$('rv').scrollTop=0;
+if(!rvCur&&rvQ.L.length){const nx=Math.min(...rvQ.L.map(rvDue))-RV.ahead-now;if(nx<36e5)rvTm=setTimeout(()=>{if(rvOn&&!rvCur)rvNext()},Math.max(1000,nx+500))}}
+function rvFmt(ms){const m=ms/60000,f=x=>String(Math.round(x*10)/10).replace('.',',');if(m<1)return'< 1 min';if(m<60)return Math.round(m)+' min';const h=m/60;if(h<24)return(h<10?f(h):Math.round(h))+' h';const d=h/24;if(d<30.5)return Math.round(d)+' j';const mo=d/30.44;if(mo<12)return f(mo)+' mois';const y=d/365.25;return f(y)+' an'+(y>=2?'s':'')}
+function rvReveal(){if(!rvCur||rvShow)return;const now=Date.now(),e=rvCur;const card=e.s&&e.s.c?e.s.c:FSRS.createEmptyCard(new Date(now));try{const r=rvFsrs().repeat(card,new Date(now));rvPrev={at:now};for(const g of [1,2,3,4])rvPrev[g]=r[g]}catch(x){rvPrev=null}rvShow=true;rvDraw()}
+function rvAnswer(g){const e=rvCur,pv=rvPrev&&rvPrev[g];if(!e||!pv||rvMode)return;const st0=rvSt(e),before=e.s?JSON.parse(JSON.stringify(e.s)):null,c=rvCnt(),c0={...c};
+if(!st0)c.nw++;else if(st0===2)c.rv++;rvCntSave(c);const now=Date.now();
+e.s={...(e.s||{}),c:JSON.parse(JSON.stringify(pv.card)),u:now};const lg=rvLog();lg.push([e.term,g,now,st0]);rvLogSave(lg);
+rvUndo.push({e,before,c0,ok:g>1});if(rvUndo.length>30)rvUndo.shift();rvStat.n++;if(g>1)rvStat.ok++;
+const lp=+e.s.c.lapses||0;let leech=false;if(g===1&&st0===2&&lp>=RV.leech&&(lp-RV.leech)%(RV.leech/2)===0){e.s.lc=1;leech=true}
+bankSave();if(leech)rvLeech(e,lp);else rvNext()}
+function rvUndoIt(){const u=rvUndo.pop();if(!u)return;const e=u.e;if(u.before)e.s=u.before;else delete e.s;rvCntSave(u.c0);if(u.kind!=='k'){const lg=rvLog();for(let i=lg.length-1;i>=0;i--)if(lg[i][0]===e.term){lg.splice(i,1);break}rvLogSave(lg)}
+if(u.kind!=='k'){rvStat.n=Math.max(0,rvStat.n-1);if(u.ok)rvStat.ok=Math.max(0,rvStat.ok-1)}bankSave();clearTimeout(rvTm);rvQ=rvQueues();rvCur=e;rvLast=e;rvShow=false;rvMode='';rvDetE=null;rvPrev=null;rvDraw()}
+function rvKnow(e,on){const before=e.s?JSON.parse(JSON.stringify(e.s)):null;e.s={...(e.s||{}),k:on?1:0,u:Date.now()};if(!on)delete e.s.k;bankSave();return before}
+function rvLeech(e,lp){$('rdt').textContent='Ce terme te résiste';$('rdd').textContent='Tu as oublié « '+e.term+' » '+lp+' fois.';$('rdlg').hidden=false;rvLeechE=e;syncOv()}
+let rvLeechE=null;
+$('rdno').onclick=()=>{$('rdlg').hidden=true;syncOv();rvNext()};
+$('rdok').onclick=()=>{const e=rvLeechE;$('rdlg').hidden=true;syncOv();if(!e){rvNext();return}rvCur=e;rvShow=true;rvMode='regen';rvDetE=null;e.v=2;e.det='';rvDraw();ensureCard(e,'').then(()=>{if(rvOn&&rvMode==='regen'&&rvCur===e)rvDraw()})};
+function rvDraw(){const m=$('rvm'),b=$('rvb'),el=(tag,c,t)=>{const x=document.createElement(tag);if(c)x.className=c;if(t!=null)x.textContent=t;return x};m.textContent='';b.textContent='';
+const q=rvQ||rvQueues(),st=rvCur?rvSt(rvCur):-1,cn=$('rvc');cn.textContent='';
+[['Nouvelles',q.N.length,st===0],['En cours',q.L.length,st===1||st===3],['À revoir',q.R.length,st===2]].forEach(([t,n,on],i)=>{if(i)cn.append(' · ');const s=el('span',on?'cur':'',t+' '+n);cn.append(s)});
+$('rvu').style.visibility=rvUndo.length&&!rvMode?'visible':'hidden';$('rvk').style.visibility=rvCur&&!rvMode?'visible':'hidden';
+m.classList.toggle('q',!!rvCur&&!rvShow);m.classList.toggle('end',!rvCur);
+if(!rvCur){const w=el('div','rve'),now=Date.now();
+if(q.L.length){w.append(el('h2','',rvStat.n?'Pause':'Rien pour l’instant'));const nx=Math.min(...q.L.map(rvDue)),d=new Date(nx);w.append(el('p','',q.L.length+' carte'+(q.L.length>1?'s':'')+' en cours aujourd’hui. La prochaine revient vers '+d.getHours()+' h '+String(d.getMinutes()).padStart(2,'0')+'.'))}
+else{w.append(el('h2','',rvStat.n?'Révisions terminées':'Rien à réviser aujourd’hui'))}
+if(rvStat.n){const mn=Math.max(1,Math.round((now-rvStat.t0)/60000));w.append(el('p','rvs',rvStat.n+' carte'+(rvStat.n>1?'s':'')+' · '+mn+' min · '+Math.round(rvStat.ok/rvStat.n*100)+' % de réussite'))}
+if(!q.L.length){const dd=rvNextDay();if(dd!=null){const td=rvDay(now)+dd,all=bank.filter(rvOk);let nb=all.filter(e=>rvSt(e)&&rvDay(rvDue(e))===td).length;if(dd===1)nb+=Math.min(rvNew(),all.filter(e=>!rvSt(e)).length);if(nb)w.append(el('p','',`Prochaine révision : ${rvWhen(dd)}, ${nb} carte${nb>1?'s':''}`))}}
+m.append(w);const r=el('button','rvp','Retour');r.type='button';r.onclick=rvClose;b.append(r);return}
+const e=rvCur;
+if(!rvShow){const t=el('p','rvq',e.term);m.append(t);const r=el('button','rvp','Afficher la réponse');r.type='button';r.onclick=rvReveal;b.append(r);return}
+const c=el('article','bc'),h=el('div','bh');h.append(el('b','bt',e.term));if(e.fr)h.append(el('span','bf',e.fr));c.append(h);
+if(rvMode==='regen'&&(e.busy||e.v<3)){c.append(el('p','bp',e.busy?'Création d’une nouvelle explication…':e.err==='nokey'?'Ajoutez une clé Gemini dans Réglages pour créer une nouvelle explication.':'Gemini n’a pas répondu. La nouvelle explication sera créée plus tard.'))}
+else if(rvDetE===e){const d=el('div','bdt');d.id='bkdet';const t=e.det||bkLive;if(t)fmt(d,t);else d.append(el('p','bp',bkDetErr||'Préparation de l’explication détaillée…'));c.append(d);c.onclick=()=>{rvDetE=null;bkDetT=null;rvDraw()}}
+else{c.append(el('p','be',e.exp));const ul=el('ul','bl');(e.ex||[]).forEach(s=>ul.append(el('li','',s)));c.append(ul);const d=el('button','bg','Détail');d.type='button';d.onclick=ev=>{ev.stopPropagation();rvDetE=e;rvDraw();bkDetail(e).then(()=>{if(rvOn&&rvDetE===e)rvDraw()})};c.append(d)}
+m.append(c);
+if(rvMode==='regen'){const r=el('button','rvp','Continuer');r.type='button';r.onclick=()=>rvNext();b.append(r);return}
+const g=el('div','rvg');[['Again',1],['Hard',2],['Good',3],['Easy',4]].forEach(([t,k])=>{const p=rvPrev&&rvPrev[k],col=el('div','rvgc');col.append(el('span','rvd',p?rvFmt(+new Date(p.card.due)-rvPrev.at):''));const x=el('button',k===1?'rva':'',t);x.type='button';x.onclick=()=>rvAnswer(k);col.append(x);g.append(col)});b.append(g)}
+$('rvx').onclick=rvClose;$('rvu').onclick=rvUndoIt;
+$('rvk').onclick=()=>{const e=rvCur;if(!e||rvMode)return;const before=rvKnow(e,true);rvUndo.push({e,before,c0:rvCnt(),kind:'k'});rvNext()};
+$('rvm').onclick=ev=>{if(rvCur&&!rvShow)rvReveal()};
+[$('rvbk'),$('rvh')].forEach(n=>{n.onclick=rvOpen;n.onkeydown=ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();rvOpen()}}});
+/* réglages */
+function rvSetDraw(){$('rvsn').textContent=rvNew();$('rvsr').textContent=Math.round(rvRet()*100)+' %'}
+document.querySelectorAll('#cfg .stp button').forEach(x=>x.onclick=()=>{const d=+x.dataset.d;if(x.dataset.k==='n')ls('rvNew',Math.max(0,Math.min(100,rvNew()+d)));else ls('rvRet',Math.max(0.8,Math.min(0.97,Math.round((rvRet()+d/100)*100)/100)));rvSetDraw();rvSync()});
+rvSetDraw();
+setInterval(()=>{if(!document.hidden&&!rvOn)rvSync()},60000);
 
-const VER='v77 · 20 déc. 20:10';$('ver').textContent='Version '+VER;try{const d=localStorage.getItem('ldbg');if(d)$('ldbg').textContent='Dernier logo : '+d}catch(e){}try{const d=localStorage.getItem('sdbg');if($('sdbg')&&d)$('sdbg').textContent='Dernière recherche de source : '+d}catch(e){}
+const VER='v78 · 21 déc. 00:05';$('ver').textContent='Version '+VER;try{const d=localStorage.getItem('ldbg');if(d)$('ldbg').textContent='Dernier logo : '+d}catch(e){}try{const d=localStorage.getItem('sdbg');if($('sdbg')&&d)$('sdbg').textContent='Dernière recherche de source : '+d}catch(e){}
 $('upd').onclick=async()=>{$('upd').textContent='Mise à jour…';try{const r=await navigator.serviceWorker.getRegistrations();await Promise.all(r.map(x=>x.unregister()));const k=await caches.keys();await Promise.all(k.map(x=>caches.delete(x)))}catch(e){}location.replace(location.pathname+'?v='+Date.now())};
 if('serviceWorker' in navigator){const had=!!navigator.serviceWorker.controller;navigator.serviceWorker.register('sw.js').catch(()=>{});navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!window.__rl){window.__rl=1;location.reload()}})}
 setTab('home');
