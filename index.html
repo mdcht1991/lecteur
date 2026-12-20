@@ -74,6 +74,42 @@ body.rvon{overflow:hidden}
 .rvg{display:flex;gap:8px;width:100%}.rvgc{flex:1;display:flex;flex-direction:column;align-items:stretch;gap:6px}
 .rvd{text-align:center;font:400 13px/1 Inter,system-ui,sans-serif;color:#5a5852}
 .rvg button{width:100%;padding:0}.rvg button.rva{background:transparent;border:1px solid #757678;color:#1b1a17}
+
+#rv .rvt{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;min-height:56px}#rv #rvx{justify-self:start}#rv #rvu{justify-self:end}
+#rv #rvx,#rv #rvu{display:inline-flex;align-items:center;justify-content:center;width:auto;height:31px;margin:0;padding:0 14.7px;border:1px solid #757678;border-radius:16px;background:transparent;color:#1b1a17;font:500 15.3px/1 Inter,system-ui,sans-serif;letter-spacing:0}
+#rv .rvsp{text-align:center;font:400 13.5px/1.2 Inter,system-ui,sans-serif;color:#5a5852;white-space:nowrap}
+#rv .rvpg{height:3px;margin:0 0 18px;border-radius:2px;background:#e6e0d3;overflow:hidden}
+#rv .rvpg i{display:block;height:100%;width:0;background:#23407A;border-radius:2px;transition:width .4s ease}
+#rv .rvm{padding:0 0 12px;justify-content:flex-start}
+#rv .rvm.end{justify-content:center}
+#rv .fc{position:relative;perspective:1600px;margin:0 0 34px}
+#rv .fci{display:grid;transform-style:preserve-3d;transition:transform .6s cubic-bezier(.2,.75,.2,1)}
+#rv .fc.flip .fci{transform:rotateY(180deg)}
+#rv .fc.noanim .fci{transition:none}
+#rv .fcf{grid-area:1/1;position:relative;box-sizing:border-box;min-height:min(56vh,460px);padding:16px 18px 40px 22px;background:#fff;border:1px solid #e1e2e4;border-radius:16px;-webkit-backface-visibility:hidden;backface-visibility:hidden;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#rv .fcf::before{content:"";position:absolute;left:0;top:16px;bottom:16px;width:3px;border-radius:2px;background:#23407A}
+#rv .back{transform:rotateY(180deg);cursor:default}
+#rv .fc.flip .front,#rv .fc:not(.flip) .back{pointer-events:none}
+#rv .fcl{display:block;font:600 12.5px/1 Inter,system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#23407A}
+#rv .front{display:flex;flex-direction:column}
+#rv .fct{flex:1;display:flex;align-items:center;justify-content:center;margin:0;padding:24px 4px 8px;text-align:center!important;text-indent:0;font:700 31px/1.25 Source,Georgia,serif;color:#1b1a17;overflow-wrap:anywhere}
+#rv .back .bh{margin-top:12px}
+#rv .back .fcr{display:flex;gap:8px;flex-wrap:wrap}
+#rv .back .bg{border:0;background:#23407A;color:#fff}
+#rv .back .bg.bk2{border:1px solid #757678;background:transparent;color:#1b1a17}
+#rv .back .bp,#rv .back .bdt blockquote+div{color:#5a5852}
+#rv .eye{position:absolute;left:50%;bottom:-26px;z-index:2;display:grid;place-items:center;width:52px;height:52px;margin:0 0 0 -26px;padding:0;border:1px solid #e1e2e4;border-radius:50%;background:#fff;color:#23407A;box-shadow:0 4px 14px rgba(35,64,122,.14);-webkit-tap-highlight-color:transparent}
+#rv .eye:active{background:#f7f4ee}
+#rv .eye .sl{opacity:0;transition:opacity .25s}#rv .eye.off .sl{opacity:1}
+#rv .rvb{min-height:58px}
+#rv .rvb:not(.on){visibility:hidden}
+#rv .ans{display:flex;width:100%;background:#fff;border:1px solid #e1e2e4;border-radius:16px;overflow:hidden;animation:rvin .35s ease both}
+@keyframes rvin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+#rv .ans button{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;height:58px;margin:0;padding:0;border:0;border-radius:0;background:none;width:auto}
+#rv .ans button+button{border-left:1px solid #e1e2e4}
+#rv .ans button:active{background:#f7f4ee}
+#rv .ans b{font:600 15.3px/1 Inter,system-ui,sans-serif;color:#1b1a17}
+#rv .ans span{font:400 13px/1 Inter,system-ui,sans-serif;color:#5a5852}
 #rdlg{position:fixed;inset:0;z-index:45;display:grid;place-items:center;padding:24px;background:rgba(20,18,12,.32)}
 #rdlg[hidden]{display:none}
 #rdlg .dc{width:100%;max-width:340px;box-sizing:border-box;padding:20px 20px 18px;background:#fffdf9;border-radius:16px;font-family:Inter,system-ui,sans-serif}
@@ -392,7 +428,7 @@ svg.ic{stroke-width:1.5}.hi svg.ic{stroke-width:1.6}.abar svg,#sbox svg,#tabs sv
 <div id="blist"></div>
 <div id="bsave" hidden><h2>Sauvegarde</h2><p class="asub" id="binfo"></p><div class="brow"><button id="bexp" type="button">Sauvegarder</button><button id="bimp" type="button">Importer</button></div><p id="bmsg" role="status"></p><input id="bfile" type="file" accept=".json,application/json" hidden></div>
 </section>
-<div id="rv" hidden role="dialog" aria-label="Révisions"><div class="rvt"><button id="rvx" type="button" aria-label="Fermer les révisions">←</button><span class="rvsp"></span><button id="rvu" type="button">Annuler</button><button id="rvk" type="button">Je le connais</button></div><p id="rvc" class="rvc"></p><div id="rvm" class="rvm"></div><div id="rvb" class="rvb"></div></div>
+<div id="rv" hidden role="dialog" aria-label="Révisions"><div class="rvt"><button id="rvx" type="button">Quitter</button><span class="rvsp" id="rvrem"></span><button id="rvu" type="button">Annuler</button></div><div class="rvpg"><i id="rvpf"></i></div><div id="rvm" class="rvm"></div><div id="rvb" class="rvb"></div></div>
 <div id="rdlg" hidden role="dialog" aria-modal="true" aria-labelledby="rdt"><div class="dc"><p id="rdt" class="rdh"></p><p id="rdd"></p><div class="brow"><button id="rdno" type="button">Continuer</button><button id="rdok" type="button">Nouvelle explication</button></div></div></div>
 <div id="hs" hidden role="dialog" aria-label="Historique des articles"><div class="rvt"><button id="hsx" type="button" aria-label="Retour">←</button><span class="rvsp"></span><button id="hsdel" type="button" hidden>Tout supprimer</button></div><h1 class="hst">Historique des articles</h1><p class="hss">Chaque article est gardé 7 jours après ta dernière lecture.</p><div id="hsl"></div></div>
 <div id="hdlg" hidden role="dialog" aria-modal="true" aria-labelledby="hdt"><div class="dc"><p id="hdt"></p><div class="brow"><button id="hdno" type="button">Annuler</button><button id="hdok" type="button">Supprimer</button></div></div></div>
@@ -891,10 +927,9 @@ function rvPick(q,now){const nl=a=>a.length>1&&a[0]===rvLast?a.slice(1).concat(a
 const l=nl(q.L.filter(e=>rvDue(e)<=now));if(l.length)return l[0];const R=nl(q.R),N=nl(q.N);
 if(R.length&&N.length){const k=Math.max(1,Math.round(R.length/N.length));return rvStat.n%(k+1)===k?N[0]:R[0]}
 if(R.length)return R[0];if(N.length)return N[0];const la=nl(q.L.filter(e=>rvDue(e)<=now+RV.ahead));return la[0]||null}
-function rvNext(){clearTimeout(rvTm);const now=Date.now();rvQ=rvQueues(now);rvCur=rvPick(rvQ,now);rvShow=false;rvMode='';rvDetE=null;rvPrev=null;if(rvCur)rvLast=rvCur;rvDraw();$('rv').scrollTop=0;
+function rvNext(){clearTimeout(rvTm);const now=Date.now();rvQ=rvQueues(now);rvCur=rvPick(rvQ,now);rvShow=false;rvSide=false;rvMode='';rvDetE=null;rvPrev=null;if(rvCur)rvLast=rvCur;rvDraw();$('rv').scrollTop=0;
 if(!rvCur&&rvQ.L.length){const nx=Math.min(...rvQ.L.map(rvDue))-RV.ahead-now;if(nx<36e5)rvTm=setTimeout(()=>{if(rvOn&&!rvCur)rvNext()},Math.max(1000,nx+500))}}
 function rvFmt(ms){const m=ms/60000,f=x=>String(Math.round(x*10)/10).replace('.',',');if(m<1)return'< 1 min';if(m<60)return Math.round(m)+' min';const h=m/60;if(h<24)return(h<10?f(h):Math.round(h))+' h';const d=h/24;if(d<30.5)return Math.round(d)+' j';const mo=d/30.44;if(mo<12)return f(mo)+' mois';const y=d/365.25;return f(y)+' an'+(y>=2?'s':'')}
-function rvReveal(){if(!rvCur||rvShow)return;const now=Date.now(),e=rvCur;const card=e.s&&e.s.c?e.s.c:FSRS.createEmptyCard(new Date(now));try{const r=rvFsrs().repeat(card,new Date(now));rvPrev={at:now};for(const g of [1,2,3,4])rvPrev[g]=r[g]}catch(x){rvPrev=null}rvShow=true;rvDraw()}
 function rvAnswer(g){const e=rvCur,pv=rvPrev&&rvPrev[g];if(!e||!pv||rvMode)return;const st0=rvSt(e),before=e.s?JSON.parse(JSON.stringify(e.s)):null,c=rvCnt(),c0={...c};
 if(!st0)c.nw++;else if(st0===2)c.rv++;rvCntSave(c);const now=Date.now();
 e.s={...(e.s||{}),c:JSON.parse(JSON.stringify(pv.card)),u:now};const lg=rvLog();lg.push([e.term,g,now,st0]);rvLogSave(lg);
@@ -902,35 +937,44 @@ rvUndo.push({e,before,c0,ok:g>1});if(rvUndo.length>30)rvUndo.shift();rvStat.n++;
 const lp=+e.s.c.lapses||0;let leech=false;if(g===1&&st0===2&&lp>=RV.leech&&(lp-RV.leech)%(RV.leech/2)===0){e.s.lc=1;leech=true}
 bankSave();if(leech)rvLeech(e,lp);else rvNext()}
 function rvUndoIt(){const u=rvUndo.pop();if(!u)return;const e=u.e;if(u.before)e.s=u.before;else delete e.s;rvCntSave(u.c0);if(u.kind!=='k'){const lg=rvLog();for(let i=lg.length-1;i>=0;i--)if(lg[i][0]===e.term){lg.splice(i,1);break}rvLogSave(lg)}
-if(u.kind!=='k'){rvStat.n=Math.max(0,rvStat.n-1);if(u.ok)rvStat.ok=Math.max(0,rvStat.ok-1)}bankSave();clearTimeout(rvTm);rvQ=rvQueues();rvCur=e;rvLast=e;rvShow=false;rvMode='';rvDetE=null;rvPrev=null;rvDraw()}
+if(u.kind!=='k'){rvStat.n=Math.max(0,rvStat.n-1);if(u.ok)rvStat.ok=Math.max(0,rvStat.ok-1)}bankSave();clearTimeout(rvTm);rvQ=rvQueues();rvCur=e;rvLast=e;rvShow=false;rvSide=false;rvMode='';rvDetE=null;rvPrev=null;rvDraw()}
 function rvKnow(e,on){const before=e.s?JSON.parse(JSON.stringify(e.s)):null;e.s={...(e.s||{}),k:on?1:0,u:Date.now()};if(!on)delete e.s.k;bankSave();return before}
 function rvLeech(e,lp){$('rdt').textContent='Ce terme te résiste';$('rdd').textContent='Tu as oublié « '+e.term+' » '+lp+' fois.';$('rdlg').hidden=false;rvLeechE=e;syncOv()}
 let rvLeechE=null;
 $('rdno').onclick=()=>{$('rdlg').hidden=true;syncOv();rvNext()};
-$('rdok').onclick=()=>{const e=rvLeechE;$('rdlg').hidden=true;syncOv();if(!e){rvNext();return}rvCur=e;rvShow=true;rvMode='regen';rvDetE=null;e.v=2;e.det='';rvDraw();ensureCard(e,'').then(()=>{if(rvOn&&rvMode==='regen'&&rvCur===e)rvDraw()})};
-function rvDraw(){const m=$('rvm'),b=$('rvb'),el=(tag,c,t)=>{const x=document.createElement(tag);if(c)x.className=c;if(t!=null)x.textContent=t;return x};m.textContent='';b.textContent='';
-const q=rvQ||rvQueues(),st=rvCur?rvSt(rvCur):-1,cn=$('rvc');cn.textContent='';
-[['Nouvelles',q.N.length,st===0],['En cours',q.L.length,st===1||st===3],['À revoir',q.R.length,st===2]].forEach(([t,n,on],i)=>{if(i)cn.append(' · ');const s=el('span',on?'cur':'',t+' '+n);cn.append(s)});
-$('rvu').style.visibility=rvUndo.length&&!rvMode?'visible':'hidden';$('rvk').style.visibility=rvCur&&!rvMode?'visible':'hidden';
-m.classList.toggle('q',!!rvCur&&!rvShow);m.classList.toggle('end',!rvCur);
-if(!rvCur){const w=el('div','rve'),now=Date.now();
-if(q.L.length){w.append(el('h2','',rvStat.n?'Pause':'Rien pour l’instant'));const nx=Math.min(...q.L.map(rvDue)),d=new Date(nx);w.append(el('p','',q.L.length+' carte'+(q.L.length>1?'s':'')+' en cours aujourd’hui. La prochaine revient vers '+d.getHours()+' h '+String(d.getMinutes()).padStart(2,'0')+'.'))}
-else{w.append(el('h2','',rvStat.n?'Révisions terminées':'Rien à réviser aujourd’hui'))}
-if(rvStat.n){const mn=Math.max(1,Math.round((now-rvStat.t0)/60000));w.append(el('p','rvs',rvStat.n+' carte'+(rvStat.n>1?'s':'')+' · '+mn+' min · '+Math.round(rvStat.ok/rvStat.n*100)+' % de réussite'))}
-if(!q.L.length){const dd=rvNextDay();if(dd!=null){const td=rvDay(now)+dd,all=bank.filter(rvOk);let nb=all.filter(e=>rvSt(e)&&rvDay(rvDue(e))===td).length;if(dd===1)nb+=Math.min(rvNew(),all.filter(e=>!rvSt(e)).length);if(nb)w.append(el('p','',`Prochaine révision : ${rvWhen(dd)}, ${nb} carte${nb>1?'s':''}`))}}
-m.append(w);const r=el('button','rvp','Retour');r.type='button';r.onclick=rvClose;b.append(r);return}
-const e=rvCur;
-if(!rvShow){const t=el('p','rvq',e.term);m.append(t);const r=el('button','rvp','Afficher la réponse');r.type='button';r.onclick=rvReveal;b.append(r);return}
-const c=el('article','bc'),h=el('div','bh');h.append(el('b','bt',e.term));if(e.fr)h.append(el('span','bf',e.fr));c.append(h);
-if(rvMode==='regen'&&(e.busy||e.v<3)){c.append(el('p','bp',e.busy?'Création d’une nouvelle explication…':e.err==='nokey'?'Ajoutez une clé Gemini dans Réglages pour créer une nouvelle explication.':'Gemini n’a pas répondu. La nouvelle explication sera créée plus tard.'))}
-else if(rvDetE===e){const d=el('div','bdt');d.id='bkdet';const t=e.det||bkLive;if(t)fmt(d,t);else d.append(el('p','bp',bkDetErr||'Préparation de l’explication détaillée…'));c.append(d);c.onclick=()=>{rvDetE=null;bkDetT=null;rvDraw()}}
-else{c.append(el('p','be',e.exp));const ul=el('ul','bl');(e.ex||[]).forEach(s=>ul.append(el('li','',s)));c.append(ul);const d=el('button','bg','Détail');d.type='button';d.onclick=ev=>{ev.stopPropagation();rvDetE=e;rvDraw();bkDetail(e).then(()=>{if(rvOn&&rvDetE===e)rvDraw()})};c.append(d)}
-m.append(c);
-if(rvMode==='regen'){const r=el('button','rvp','Continuer');r.type='button';r.onclick=()=>rvNext();b.append(r);return}
-const g=el('div','rvg');[['Again',1],['Hard',2],['Good',3],['Easy',4]].forEach(([t,k])=>{const p=rvPrev&&rvPrev[k],col=el('div','rvgc');col.append(el('span','rvd',p?rvFmt(+new Date(p.card.due)-rvPrev.at):''));const x=el('button',k===1?'rva':'',t);x.type='button';x.onclick=()=>rvAnswer(k);col.append(x);g.append(col)});b.append(g)}
+$('rdok').onclick=()=>{const e=rvLeechE;$('rdlg').hidden=true;syncOv();if(!e){rvNext();return}rvCur=e;rvShow=true;rvSide=true;rvMode='regen';rvDetE=null;e.v=2;e.det='';rvDraw();ensureCard(e,'').then(()=>{if(rvOn&&rvMode==='regen'&&rvCur===e)rvDraw()})};
+let rvSide=false;
+function rvReveal(){if(!rvCur)return;if(!rvPrev){const now=Date.now(),e=rvCur;const card=e.s&&e.s.c?e.s.c:FSRS.createEmptyCard(new Date(now));try{const r=rvFsrs().repeat(card,new Date(now));rvPrev={at:now};for(const g of [1,2,3,4])rvPrev[g]=r[g]}catch(x){rvPrev=null}}rvShow=true;rvSide=true;const fc=$('rvm').querySelector('.fc');if(fc){fc.classList.add('flip');rvEyeSync(fc);rvBar()}else rvDraw()}
+function rvTurn(){if(!rvCur)return;if(!rvShow){rvReveal();return}rvSide=!rvSide;const fc=$('rvm').querySelector('.fc');if(fc){fc.classList.toggle('flip',rvSide);rvEyeSync(fc)}}
+function rvEyeSync(fc){const b=fc.querySelector('.eye');if(!b)return;b.classList.toggle('off',rvSide);b.setAttribute('aria-label',rvSide?'Masquer la réponse':'Afficher la réponse')}
+const RVCAT=['Nouveau','En apprentissage','À revoir','À réapprendre'];
+const RVEYE='<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 12s3.5-6.5 9.5-6.5S21.5 12 21.5 12s-3.5 6.5-9.5 6.5S2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/><path class="sl" d="M4.5 4.5l15 15"/></svg>';
+const rvEl=(tag,c,t)=>{const x=document.createElement(tag);if(c)x.className=c;if(t!=null)x.textContent=t;return x};
+function rvBack(e){const f=rvEl('div','fcf back');f.append(rvEl('span','fcl',RVCAT[rvSt(e)]||''));const h=rvEl('div','bh');h.append(rvEl('b','bt',e.term));if(e.fr)h.append(rvEl('span','bf',e.fr));f.append(h);
+if(rvMode==='regen'&&(e.busy||e.v<3)){f.append(rvEl('p','bp',e.busy?'Création d’une nouvelle explication…':e.err==='nokey'?'Ajoutez une clé Gemini dans Réglages pour créer une nouvelle explication.':'Gemini n’a pas répondu. La nouvelle explication sera créée plus tard.'));return f}
+if(rvDetE===e){const d=rvEl('div','bdt');d.id='bkdet';const t=e.det||bkLive;if(t)fmt(d,t);else d.append(rvEl('p','bp',bkDetErr||'Préparation de l’explication détaillée…'));f.append(d);f.onclick=ev=>{if(ev.target.closest('button'))return;rvDetE=null;bkDetT=null;rvDraw()};return f}
+f.append(rvEl('p','be',e.exp));const ul=rvEl('ul','bl');(e.ex||[]).forEach(s=>ul.append(rvEl('li','',s)));f.append(ul);
+if(rvMode)return f;const row=rvEl('div','fcr'),d=rvEl('button','bg','Détail');d.type='button';d.onclick=ev=>{ev.stopPropagation();rvDetE=e;rvDraw();bkDetail(e).then(()=>{if(rvOn&&rvDetE===e)rvDraw()})};
+const k=rvEl('button','bg bk2','Je le connais');k.type='button';k.onclick=ev=>{ev.stopPropagation();const before=rvKnow(e,true);rvUndo.push({e,before,c0:rvCnt(),kind:'k'});rvNext()};row.append(d,k);f.append(row);return f}
+function rvBar(){const b=$('rvb');b.textContent='';b.classList.toggle('on',!!rvCur&&(rvShow||!!rvMode));
+if(!rvCur){const r=rvEl('button','rvp','Retour');r.type='button';r.onclick=rvClose;b.append(r);b.classList.add('on');return}
+if(rvMode==='regen'){const r=rvEl('button','rvp','Continuer');r.type='button';r.onclick=()=>rvNext();b.append(r);return}
+if(!rvShow||!rvPrev)return;const g=rvEl('div','ans');g.setAttribute('role','group');g.setAttribute('aria-label','Ta réponse');
+[['Again',1],['Hard',2],['Good',3],['Easy',4]].forEach(([t,k])=>{const p=rvPrev[k],x=rvEl('button');x.type='button';x.append(rvEl('b','',t),rvEl('span','',p?rvFmt(+new Date(p.card.due)-rvPrev.at):''));x.onclick=()=>rvAnswer(k);g.append(x)});b.append(g)}
+function rvDraw(){const m=$('rvm');m.textContent='';const q=rvQ||rvQueues(),left=q.N.length+q.L.length+q.R.length,done=rvStat.n;
+$('rvrem').textContent=rvCur?left+' carte'+(left>1?'s':'')+' restante'+(left>1?'s':''):'';$('rvpf').style.width=(done+left?Math.round(done/(done+left)*100):100)+'%';
+$('rvu').style.visibility=rvUndo.length&&!rvMode?'visible':'hidden';m.classList.toggle('end',!rvCur);
+if(!rvCur){const w=rvEl('div','rve'),now=Date.now();
+if(q.L.length){w.append(rvEl('h2','',rvStat.n?'Pause':'Rien pour l’instant'));const nx=Math.min(...q.L.map(rvDue)),d=new Date(nx);w.append(rvEl('p','',q.L.length+' carte'+(q.L.length>1?'s':'')+' en cours aujourd’hui. La prochaine revient vers '+d.getHours()+' h '+String(d.getMinutes()).padStart(2,'0')+'.'))}
+else w.append(rvEl('h2','',rvStat.n?'Révisions terminées':'Rien à réviser aujourd’hui'));
+if(rvStat.n){const mn=Math.max(1,Math.round((now-rvStat.t0)/60000));w.append(rvEl('p','rvs',rvStat.n+' carte'+(rvStat.n>1?'s':'')+' · '+mn+' min · '+Math.round(rvStat.ok/rvStat.n*100)+' % de réussite'))}
+if(!q.L.length){const dd=rvNextDay();if(dd!=null){const td=rvDay(now)+dd,all=bank.filter(rvOk);let nb=all.filter(e=>rvSt(e)&&rvDay(rvDue(e))===td).length;if(dd===1)nb+=Math.min(rvNew(),all.filter(e=>!rvSt(e)).length);if(nb)w.append(rvEl('p','',`Prochaine révision : ${rvWhen(dd)}, ${nb} carte${nb>1?'s':''}`))}}
+m.append(w);rvBar();return}
+const e=rvCur,fc=rvEl('div','fc'+(rvSide?' flip noanim':'')),inn=rvEl('div','fci'),fr=rvEl('div','fcf front');
+fr.append(rvEl('span','fcl',RVCAT[rvSt(e)]||''),rvEl('p','fct',e.term));fr.onclick=()=>rvReveal();
+inn.append(fr,rvBack(e));fc.append(inn);const eye=rvEl('button','eye');eye.type='button';eye.innerHTML=RVEYE;eye.onclick=ev=>{ev.stopPropagation();rvTurn()};fc.append(eye);rvEyeSync(fc);m.append(fc);
+if(rvSide)requestAnimationFrame(()=>requestAnimationFrame(()=>fc.classList.remove('noanim')));rvBar()}
 $('rvx').onclick=rvClose;$('rvu').onclick=rvUndoIt;
-$('rvk').onclick=()=>{const e=rvCur;if(!e||rvMode)return;const before=rvKnow(e,true);rvUndo.push({e,before,c0:rvCnt(),kind:'k'});rvNext()};
-$('rvm').onclick=ev=>{if(rvCur&&!rvShow)rvReveal()};
 [$('rvh')].forEach(n=>{n.onclick=()=>{if(!n.classList.contains('done'))rvOpen()};n.onkeydown=ev=>{if((ev.key==='Enter'||ev.key===' ')&&!n.classList.contains('done')){ev.preventDefault();rvOpen()}}});
 /* réglages */
 function rvSetDraw(){$('rvsn').textContent=rvNew();$('rvsr').textContent=Math.round(rvRet()*100)+' %'}
@@ -938,7 +982,7 @@ document.querySelectorAll('#cfg .stp button').forEach(x=>x.onclick=()=>{const d=
 rvSetDraw();
 setInterval(()=>{if(!document.hidden&&!rvOn)rvSync()},60000);
 
-const VER='v84 · 21 déc. 01:20';$('ver').textContent='Version '+VER;try{const d=localStorage.getItem('ldbg');if(d)$('ldbg').textContent='Dernier logo : '+d}catch(e){}try{const d=localStorage.getItem('sdbg');if($('sdbg')&&d)$('sdbg').textContent='Dernière recherche de source : '+d}catch(e){}
+const VER='v85 · 21 déc. 01:45';$('ver').textContent='Version '+VER;try{const d=localStorage.getItem('ldbg');if(d)$('ldbg').textContent='Dernier logo : '+d}catch(e){}try{const d=localStorage.getItem('sdbg');if($('sdbg')&&d)$('sdbg').textContent='Dernière recherche de source : '+d}catch(e){}
 $('upd').onclick=async()=>{$('upd').textContent='Mise à jour…';try{const r=await navigator.serviceWorker.getRegistrations();await Promise.all(r.map(x=>x.unregister()));const k=await caches.keys();await Promise.all(k.map(x=>caches.delete(x)))}catch(e){}location.replace(location.pathname+'?v='+Date.now())};
 if('serviceWorker' in navigator){const had=!!navigator.serviceWorker.controller;navigator.serviceWorker.register('sw.js').catch(()=>{});navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!window.__rl){window.__rl=1;location.reload()}})}
 setTab('home');
