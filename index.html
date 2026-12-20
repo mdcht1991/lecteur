@@ -53,7 +53,7 @@ p{margin:0;text-align:justify;text-wrap:pretty}p+p{text-indent:17px}
 .rvdn{display:none;margin:5px 0 0;font:400 14.9px/1.4 Inter,system-ui,sans-serif;color:#2a2925}
 #blist .blc{margin-left:8px;font:600 11.5px/1 Inter,system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#23407A;vertical-align:2px}
 #blist .bc .bg.bk2{margin-left:8px;border:1px solid #757678;background:transparent;color:#1b1a17}
-#rvh.done .rvgo{display:none}#rvh.done .rvdn{display:block}#rvh.done .rvht{margin-bottom:0}#rvh.done{cursor:default}#rvh.done:active{background:#fff}
+#rvsec[hidden]{display:none}#rvsec .rvcard{margin:0}#rvh.done .rvgo{display:none}#rvh.done .rvdn{display:block}#rvh.done .rvht{margin-bottom:0}#rvh.done{cursor:default}#rvh.done:active{background:#fff}
 body.rvon{overflow:hidden}
 #rv{position:fixed;inset:0;z-index:30;display:flex;flex-direction:column;background:#F7F4EE;overflow-y:auto;padding:env(safe-area-inset-top) 16px 0;box-sizing:border-box;font-family:Inter,system-ui,sans-serif}
 #rv[hidden]{display:none}
@@ -359,7 +359,7 @@ svg.ic{stroke-width:1.5}.hi svg.ic{stroke-width:1.6}.abar svg,#sbox svg,#tabs sv
 <div id="sbox"><svg class="ic" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/></svg><input id="q" type="search" placeholder="Rechercher dans ma bibliothèque" aria-label="Rechercher un livre"></div>
 <div id="chips" role="group" aria-label="Filtrer"><button data-c="all" class="on" aria-pressed="true">Tous</button><button data-c="cur" aria-pressed="false">En cours</button><button data-c="done" aria-pressed="false">Terminés</button></div>
 <div id="lib" class="shelf"></div>
-<section id="arts"><div class="gband"></div><div class="asec"><h2>Lire un article</h2><p class="asub">Copiez un article, puis touchez un mot pour le comprendre.</p><div id="rvh" class="rvcard" role="button" tabindex="0" hidden><span class="rl">À réviser</span><p class="rvht" id="rvht"></p><p class="rvdn" id="rvhd"></p><button class="rvgo" type="button" tabindex="-1">Réviser</button></div><div id="resume" class="rcard" role="button" tabindex="0" hidden><span class="rl">En cours</span><p class="rt" id="rt"></p><p class="rm" id="rm"></p><button id="rbtn" type="button">Reprendre</button></div><button id="paste" type="button">Coller et lire l’article</button><p id="pmsg" role="status"></p><div id="typing" hidden><textarea id="src" aria-label="Votre texte" placeholder="Collez ou saisissez votre texte ici. Ensuite, touchez un mot, ou sélectionnez une expression, pour la comprendre."></textarea><button id="go" type="button">Lire l’article</button></div></div></section>
+<section id="arts"><div class="gband"></div><div class="asec"><h2>Lire un article</h2><p class="asub">Copiez un article, puis touchez un mot pour le comprendre.</p><div id="resume" class="rcard" role="button" tabindex="0" hidden><span class="rl">En cours</span><p class="rt" id="rt"></p><p class="rm" id="rm"></p><button id="rbtn" type="button">Reprendre</button></div><button id="paste" type="button">Coller et lire l’article</button><p id="pmsg" role="status"></p><div id="typing" hidden><textarea id="src" aria-label="Votre texte" placeholder="Collez ou saisissez votre texte ici. Ensuite, touchez un mot, ou sélectionnez une expression, pour la comprendre."></textarea><button id="go" type="button">Lire l’article</button></div></div><div id="rvsec" hidden><div class="gband"></div><div class="asec"><h2>Réviser</h2><p class="asub">Revois les termes de ta banque au bon moment, pour les retenir durablement.</p><div id="rvh" class="rvcard" role="button" tabindex="0" hidden><span class="rl">Aujourd’hui</span><p class="rvht" id="rvht"></p><p class="rvdn" id="rvhd"></p><button class="rvgo" type="button" tabindex="-1">Réviser</button></div></div></div></section>
 <section id="bank" hidden>
 <div id="bchips" role="group" aria-label="Langue"><button id="bc-en" data-l="en" class="on" aria-pressed="true">Anglais</button><button id="bc-fr" data-l="fr" aria-pressed="false">Français</button></div>
 <div id="bsbox"><svg class="ic" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/></svg><input id="bq" type="search" placeholder="Rechercher dans ma banque" aria-label="Rechercher un terme"></div>
@@ -825,7 +825,7 @@ function rvLogSave(a){if(a.length>20000)a=a.slice(-20000);ls('rvLog',JSON.string
 function rvNextDay(){const td=rvDay(Date.now());let best=null;const all=bank.filter(rvOk);if(all.some(e=>!rvSt(e)))best=td+1;for(const e of all){if(!rvSt(e))continue;const d=rvDay(rvDue(e));if(d>td&&(best==null||d<best))best=d}return best==null?null:best-td}
 const rvWhen=n=>n==null?'':n===1?'demain':'dans '+n+' jours';
 function rvSync(){try{const q=rvQueues(),n=q.L.length+q.R.length+q.N.length,any=bank.some(rvOk);
-const h=$('rvh');h.hidden=!any;h.classList.toggle('done',!n);$('rvht').textContent=n?n+' carte'+(n>1?'s':'')+' aujourd’hui':'Rien à réviser aujourd’hui';const w=rvWhen(rvNextDay());$('rvhd').textContent=w?'Prochaine révision '+w+'.':'';h.setAttribute('aria-disabled',n?'false':'true')}catch(e){}}
+const h=$('rvh');h.hidden=!any;$('rvsec').hidden=!any;h.classList.toggle('done',!n);$('rvht').textContent=n?n+' carte'+(n>1?'s':'')+' à réviser':'Rien à réviser';const w=rvWhen(rvNextDay());$('rvhd').textContent=w?'Prochaine révision '+w+'.':'';h.setAttribute('aria-disabled',n?'false':'true')}catch(e){}}
 /* écran de révision */
 let rvOn=false,rvCur=null,rvShow=false,rvPrev=null,rvUndo=[],rvStat={n:0,ok:0,t0:0},rvMode='',rvLast=null,rvDetE=null,rvTm=0,rvQ=null;
 function rvOpen(){if(rvOn)return;bkOpenT=null;bkDetT=null;rvOn=true;rvUndo=[];rvStat={n:0,ok:0,t0:Date.now()};rvLast=null;rvDetE=null;$('rv').hidden=false;document.body.classList.add('rvon');syncOv();rvNext()}
@@ -882,7 +882,7 @@ document.querySelectorAll('#cfg .stp button').forEach(x=>x.onclick=()=>{const d=
 rvSetDraw();
 setInterval(()=>{if(!document.hidden&&!rvOn)rvSync()},60000);
 
-const VER='v80 · 21 déc. 00:25';$('ver').textContent='Version '+VER;try{const d=localStorage.getItem('ldbg');if(d)$('ldbg').textContent='Dernier logo : '+d}catch(e){}try{const d=localStorage.getItem('sdbg');if($('sdbg')&&d)$('sdbg').textContent='Dernière recherche de source : '+d}catch(e){}
+const VER='v81 · 21 déc. 00:35';$('ver').textContent='Version '+VER;try{const d=localStorage.getItem('ldbg');if(d)$('ldbg').textContent='Dernier logo : '+d}catch(e){}try{const d=localStorage.getItem('sdbg');if($('sdbg')&&d)$('sdbg').textContent='Dernière recherche de source : '+d}catch(e){}
 $('upd').onclick=async()=>{$('upd').textContent='Mise à jour…';try{const r=await navigator.serviceWorker.getRegistrations();await Promise.all(r.map(x=>x.unregister()));const k=await caches.keys();await Promise.all(k.map(x=>caches.delete(x)))}catch(e){}location.replace(location.pathname+'?v='+Date.now())};
 if('serviceWorker' in navigator){const had=!!navigator.serviceWorker.controller;navigator.serviceWorker.register('sw.js').catch(()=>{});navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!window.__rl){window.__rl=1;location.reload()}})}
 setTab('home');
