@@ -787,7 +787,7 @@ for(const e of list){const open=bkOpenT===e;let node;
 if(!open){node=el('button','br',e.term);if(e.s&&e.s.lc)node.append(el('span','blc','Difficile'));node.type='button';node.onclick=()=>{if(lpFired())return;bkOpenT=e;bkDetT=null;drawBank();const c=root.querySelector('.bc');if(c)c.scrollIntoView({behavior:'smooth',block:'start'})}}
 else{node=el('article','bc');const h=el('div','bh');h.append(el('b','bt',e.term));if(e.fr)h.append(el('span','bf',e.fr));node.append(h);node.onclick=()=>{if(lpFired())return;if(bkDetT===e){bkDetT=null;drawBank();const c=$('blist').querySelector('.bc');if(c&&c.getBoundingClientRect().top<0)c.scrollIntoView({behavior:'smooth',block:'start'});return}bkOpenT=null;bkDetT=null;drawBank()};
 if(bkDetT===e){const d=el('div','bdt');d.id='bkdet';const t=e.det||bkLive;if(t)fmt(d,t);else d.append(el('p','bp',bkDetErr||'Préparation de l’explication détaillée…'));node.append(d)}
-else if(e.exp){node.append(el('p','be',e.exp));const ul=el('ul','bl');e.ex.forEach(s=>ul.append(el('li','',s)));node.append(ul);const d=el('button','bg','Détail');d.type='button';d.onclick=ev=>{ev.stopPropagation();if(!lpFired())bkDetail(e)};node.append(d);const kn=!!(e.s&&e.s.k),k=el('button','bg bk2',kn?'Réviser à nouveau':'Je le connais');k.type='button';k.onclick=ev=>{ev.stopPropagation();if(lpFired())return;rvKnow(e,!kn);drawBank()};node.append(k)}
+else if(e.exp){node.append(el('p','be',e.exp));const ul=el('ul','bl');e.ex.forEach(s=>ul.append(el('li','',s)));node.append(ul);const d=el('button','bg','Détail');d.type='button';d.onclick=ev=>{ev.stopPropagation();if(!lpFired())bkDetail(e)};node.append(d)}
 else{node.append(el('p','bp',e.busy?'Création de la fiche…':e.err==='nokey'?'Ajoutez une clé Gemini dans Réglages pour créer la fiche.':'La fiche sera créée dès que Gemini répondra.'));if(!e.busy){const r=el('button','bg','Créer la fiche');r.type='button';r.onclick=ev=>{ev.stopPropagation();if(lpFired())return;bkTried.add(e);ensureCard(e,'')};node.append(r)}}}
 lpBind(node,()=>bkAskDel(e));root.append(node)}
 bkInfo();
@@ -938,7 +938,7 @@ document.querySelectorAll('#cfg .stp button').forEach(x=>x.onclick=()=>{const d=
 rvSetDraw();
 setInterval(()=>{if(!document.hidden&&!rvOn)rvSync()},60000);
 
-const VER='v87 · 21 déc. 00:50';$('ver').textContent='Version '+VER;try{const d=localStorage.getItem('ldbg');if(d)$('ldbg').textContent='Dernier logo : '+d}catch(e){}try{const d=localStorage.getItem('sdbg');if($('sdbg')&&d)$('sdbg').textContent='Dernière recherche de source : '+d}catch(e){}
+const VER='v88 · 21 déc. 01:00';$('ver').textContent='Version '+VER;try{const d=localStorage.getItem('ldbg');if(d)$('ldbg').textContent='Dernier logo : '+d}catch(e){}try{const d=localStorage.getItem('sdbg');if($('sdbg')&&d)$('sdbg').textContent='Dernière recherche de source : '+d}catch(e){}
 $('upd').onclick=async()=>{$('upd').textContent='Mise à jour…';try{const r=await navigator.serviceWorker.getRegistrations();await Promise.all(r.map(x=>x.unregister()));const k=await caches.keys();await Promise.all(k.map(x=>caches.delete(x)))}catch(e){}location.replace(location.pathname+'?v='+Date.now())};
 if('serviceWorker' in navigator){const had=!!navigator.serviceWorker.controller;navigator.serviceWorker.register('sw.js').catch(()=>{});navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!window.__rl){window.__rl=1;location.reload()}})}
 setTab('home');
