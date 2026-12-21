@@ -114,6 +114,7 @@ body.rvon{overflow:hidden}
 #hdlg .brow{justify-content:flex-end}
 #hdlg button{display:inline-flex;align-items:center;justify-content:center;height:31px;padding:0 14.7px;border-radius:16px;font:500 15.3px/1 Inter,system-ui,sans-serif;letter-spacing:0;margin:0;width:auto}
 #hdno{border:1px solid #757678;background:transparent;color:#1b1a17}#hdok{border:0;background:#1b1a17;color:#f7f4ee}
+.w.bkm{background:#d6e3f7}.w.bkm.bkr{border-top-right-radius:0;border-bottom-right-radius:0;box-shadow:.3em 0 0 #d6e3f7}.w.bkm.bkl{border-top-left-radius:0;border-bottom-left-radius:0}.th-night .w.bkm{background:#2c3f63;color:#fff}.th-night .w.bkm.bkr{box-shadow:.3em 0 0 #2c3f63}
 #sel{top:auto;z-index:3;background:var(--fg);color:var(--bg)}
 #pop{position:fixed;z-index:4;left:0;right:0;bottom:0;max-width:640px;margin:auto;max-height:48vh;overflow:auto;background:var(--sheet);backdrop-filter:blur(20px);border-radius:28px 28px 0 0;padding:12px 24px calc(30px + env(safe-area-inset-bottom));box-shadow:0 -1px 0 var(--line),0 -18px 50px #00000024;animation:up .4s cubic-bezier(.2,.8,.2,1)}
 #pop:before{content:"";display:block;width:36px;height:4px;border-radius:2px;background:var(--mut);opacity:.35;margin:0 auto 12px}
@@ -741,7 +742,7 @@ $('kdel').onclick=()=>{try{localStorage.removeItem('gk');for(const k of ['gm2','
 /* ===== banque de termes ===== */
 let bkCur=null,bkArg=null,bkLang='en',bkQ='',bkRun=false,bkSv=false,bkOpenT=null,bkDel=null,bkDetT=null,bkLive='',bkDetErr='',bkCtl=null;const bkTried=new Set();
 let bank=[];try{bank=JSON.parse(localStorage.getItem('bank')||'[]');if(!Array.isArray(bank))bank=[]}catch(e){bank=[]}
-const bankSave=()=>{try{localStorage.setItem('bank',JSON.stringify(bank.map(({term,lang,fr,exp,ex,det,n,v,al,s})=>({term,lang,fr,exp,ex,det,n,v,al,s}))))}catch(e){}};
+const bankSave=()=>{try{if(typeof markBank==='function'&&!$('out').hidden)setTimeout(()=>{try{markBank()}catch(e){}},0)}catch(e){}try{localStorage.setItem('bank',JSON.stringify(bank.map(({term,lang,fr,exp,ex,det,n,v,al,s})=>({term,lang,fr,exp,ex,det,n,v,al,s}))))}catch(e){}};
 const bkN=x=>String(x||'').toLowerCase().replace(/[’]/g,"'").replace(/\s+/g,' ').trim(),bankFind=t=>bank.find(e=>bkN(e.term)===bkN(t)||(e.al||[]).some(a=>bkN(a)===bkN(t))),bkNext=()=>bank.reduce((m,x)=>Math.max(m,x.n||0),0)+1;
 const wc=s=>(String(s||'').trim().match(/\S+/g)||[]).length;
 const cardOk=c=>!!c&&wc(c.exp)>=15&&wc(c.exp)<=20&&c.ex.length===2&&c.ex.every(x=>wc(x)>=8&&wc(x)<=13);
@@ -834,6 +835,13 @@ async function bkAuto(){gdKeys=await bookKeys();if(!bkDue())return;const t=ls('g
 const once=()=>{removeEventListener('pointerup',once,true);if(bkDue())gUpload('').then(()=>{if(tab==='bank')bkInfo()}).catch(()=>{})};addEventListener('pointerup',once,true)}
 setTimeout(bkAuto,1500);document.addEventListener('visibilitychange',()=>{if(!document.hidden)bkAuto()});
 function bkMerge(j){const arr=Array.isArray(j)?j:j&&j.bank;if(!Array.isArray(arr)){bmsg('Ce fichier n’est pas une sauvegarde de Lumen.');return}let add=0,upd=0,n=bkNext();const okS=s=>s&&typeof s==='object'&&!Array.isArray(s)?s:null;for(const x of arr){if(!x||typeof x.term!=='string'||!x.term.trim())continue;const f=bankFind(x.term);if(f){const xs=okS(x.s);if(xs&&(+xs.u||0)>(+(f.s&&f.s.u)||0)){f.s=xs;upd++}continue}bank.push({s:okS(x.s)||undefined,term:x.term.trim().slice(0,60),lang:x.lang==='fr'?'fr':'en',fr:String(x.fr||'').slice(0,60),exp:String(x.exp||'').slice(0,400),ex:Array.isArray(x.ex)?x.ex.slice(0,2).map(s=>String(s).slice(0,200)):[],det:String(x.det||'').slice(0,8000),n:n++,v:x.v|0,al:Array.isArray(x.al)?x.al.slice(0,12).map(a=>String(a).slice(0,60)):[]});add++}if(j&&Array.isArray(j.log)){const lg=rvLog(),k=new Set(lg.map(r=>r[0]+'|'+r[2]));for(const r of j.log)if(Array.isArray(r)&&!k.has(r[0]+'|'+r[2])){lg.push(r);k.add(r[0]+'|'+r[2])}lg.sort((a,b)=>a[2]-b[2]);rvLogSave(lg)}bankSave();rvSync();bmsg((add?add+' terme'+(add>1?'s':'')+' récupéré'+(add>1?'s':'')+'.':'Aucun nouveau terme : tout était déjà dans la banque.')+(upd?' Progression des révisions mise à jour pour '+upd+' terme'+(upd>1?'s':'')+'.':''))}
+/* termes de la Banque surlignés en bleu clair dans le texte */
+function mkStem(w){w=String(w).toLowerCase().replace(/’/g,"'").replace(/'s$/,'');if(w.length>4){if(/ie[sd]$/.test(w))return w.slice(0,-3)+'y';if(w.endsWith('ing'))w=w.slice(0,-3);else if(w.endsWith('ed'))w=w.slice(0,-2);else if(w.endsWith('es'))w=w.slice(0,-2);else if(w.endsWith('s')&&!w.endsWith('ss'))w=w.slice(0,-1);if(/([b-df-hj-np-tv-z])\1$/.test(w)&&!/(ll|ss|ff|zz)$/.test(w))w=w.slice(0,-1)}if(w.length>3&&w.endsWith('e'))w=w.slice(0,-1);return w}
+function markBank(){const o=$('out');if(!o||o.hidden)return;o.querySelectorAll('.w.bkm').forEach(w=>w.classList.remove('bkm','bkr','bkl'));if(!bank.length)return;const idx=new Map();
+for(const e of bank)for(const t of [e.term,...(e.al||[])]){const toks=String(t||'').toLowerCase().match(/[\p{L}\p{N}'’-]+/gu);if(!toks||toks.length>6)continue;const st=toks.map(mkStem);if(st.length>1&&st[0]==='to')st.shift();if(!st[0])continue;if(!idx.has(st[0]))idx.set(st[0],[]);idx.get(st[0]).push(st)}
+for(const p of o.querySelectorAll('p')){const ws=[...p.querySelectorAll('.w')];if(!ws.length)continue;const ss=ws.map(w=>mkStem(w.textContent));for(let i=0;i<ws.length;i++){const c=idx.get(ss[i]);if(!c)continue;for(const st of c){if(i+st.length>ws.length)continue;let ok=true;for(let j=1;j<st.length;j++)if(ss[i+j]!==st[j]){ok=false;break}if(ok)for(let j=0;j<st.length;j++){ws[i+j].classList.add('bkm');if(j<st.length-1)ws[i+j].classList.add('bkr');if(j)ws[i+j].classList.add('bkl')}}}}}
+{const _r=render;render=function(){const x=_r.apply(this,arguments);try{markBank()}catch(e){}return x}}
+
 /* ===== Historique des articles (7 jours après la dernière lecture) ===== */
 const artId=bl=>{const t=(bl||[]).map(b=>b.text).join('\n').slice(0,6000);let h=0;for(let i=0;i<t.length;i++)h=(h*31+t.charCodeAt(i))|0;return'a'+(h>>>0).toString(36)+'_'+t.length};
 const H7=7*864e5;let hdbP=null;
@@ -938,7 +946,7 @@ document.querySelectorAll('#cfg .stp button').forEach(x=>x.onclick=()=>{const d=
 rvSetDraw();
 setInterval(()=>{if(!document.hidden&&!rvOn)rvSync()},60000);
 
-const VER='v88 · 21 déc. 01:00';$('ver').textContent='Version '+VER;try{const d=localStorage.getItem('ldbg');if(d)$('ldbg').textContent='Dernier logo : '+d}catch(e){}try{const d=localStorage.getItem('sdbg');if($('sdbg')&&d)$('sdbg').textContent='Dernière recherche de source : '+d}catch(e){}
+const VER='v89 · 21 déc. 09:00';$('ver').textContent='Version '+VER;try{const d=localStorage.getItem('ldbg');if(d)$('ldbg').textContent='Dernier logo : '+d}catch(e){}try{const d=localStorage.getItem('sdbg');if($('sdbg')&&d)$('sdbg').textContent='Dernière recherche de source : '+d}catch(e){}
 $('upd').onclick=async()=>{$('upd').textContent='Mise à jour…';try{const r=await navigator.serviceWorker.getRegistrations();await Promise.all(r.map(x=>x.unregister()));const k=await caches.keys();await Promise.all(k.map(x=>caches.delete(x)))}catch(e){}location.replace(location.pathname+'?v='+Date.now())};
 if('serviceWorker' in navigator){const had=!!navigator.serviceWorker.controller;navigator.serviceWorker.register('sw.js').catch(()=>{});navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!window.__rl){window.__rl=1;location.reload()}})}
 setTab('home');
