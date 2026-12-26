@@ -897,7 +897,10 @@ const adMsg=t=>{$('adm').textContent=t||'';$('adm').hidden=!t};
 function adForm(){adCtl&&adCtl.abort();adCtl=adCard=adDup=adBase=adKeep=null;$('adk').hidden=true;$('adno').disabled=false;$('adf').hidden=false;$('adp').hidden=true;$('adp').textContent='';$('adt').disabled=$('adc').disabled=false;adMsg('');$('adh').textContent='Ajouter un terme';$('adno').textContent='Annuler';$('adok').textContent='Aperçu';$('adok').disabled=!$('adt').value.trim()}
 function adReset(){$('adt').value=$('adc').value='';adForm();$('adlg').hidden=true}
 function adClose(){adReset();syncOv()}
-function adShow(e){adClose();bkLang=e.lang;bkQ='';$('bq')&&($('bq').value='');bkOpenT=e;bkDetT=null;drawBank();const c=$('blist').querySelector('.bc');if(c)c.scrollIntoView({behavior:'smooth',block:'start'})}
+function adShow(e){adClose();bkLang=e.lang;bkQ='';$('bq')&&($('bq').value='');bkOpenT=e;bkDetT=null;drawBank();bkReach(e)}
+/* amène la fiche ouverte à l'écran. La fermeture d'une fenêtre fait reculer l'historique et le navigateur remet alors l'ancien défilement : on y va après, et on revérifie */
+function bkReach(e){let t0=0;const mv=()=>{t0=Date.now()},ev=['pointerdown','touchstart','wheel'];ev.forEach(k=>addEventListener(k,mv,{passive:true,capture:true}));const go=()=>{if(t0||tab!=='bank'||bkSv||bkOpenT!==e)return;const c=$('blist').querySelector('.bc');if(!c)return;const y=c.getBoundingClientRect().top;if(y<0||y>innerHeight*.35)c.scrollIntoView({behavior:'auto',block:'start'})};
+addEventListener('popstate',()=>requestAnimationFrame(go),{once:true});[60,250,600].forEach(d=>setTimeout(go,d));setTimeout(()=>ev.forEach(k=>removeEventListener(k,mv,{capture:true})),700)}
 function adHas(e){adDup=e;adMsg('« '+e.term+' » est déjà dans votre banque.');$('adok').textContent='Ouvrir la fiche';$('adok').disabled=false}
 async function adPreview(){const t=$('adt').value.replace(/\s+/g,' ').trim().replace(/^["«“\s]+|["»”.,;:!?\s]+$/g,'').replace(/^to\s+(?=\S)/i,bkLang==='en'?'':'$&'),cx=$('adc').value.replace(/\s+/g,' ').trim();if(!t||!/\p{L}/u.test(t)){adMsg('Écrivez un mot ou une expression.');return}
 const d=adFind(t,bkLang);if(d){adHas(d);return}
@@ -1179,7 +1182,7 @@ ls('fbC',null);ls('fbH',null);ls('fb','1');fbErr='';await fbStart();for(let i=0;
 document.addEventListener('visibilitychange',()=>{if(!fbOn())return;if(document.hidden){setTimeout(()=>{clearTimeout(fbTm);fbTm=0;fbSend()},60)}else{if(!fbM)fbStart();else if(!fbOff&&!fbBad&&fbA&&fbA.currentUser)fbListen(fbA.currentUser);else fbDirty()}});addEventListener('online',()=>{if(fbOn()&&!fbM)fbStart()});
 setTimeout(fbStart,300);
 
-const VER='v125 · 26 déc. 08:05';$('ver').textContent='Version '+VER;try{const d=localStorage.getItem('ldbg');if(d)$('ldbg').textContent='Dernier logo : '+d}catch(e){}try{const d=localStorage.getItem('sdbg');if($('sdbg')&&d)$('sdbg').textContent='Dernière recherche de source : '+sShort(d)}catch(e){}
+const VER='v126 · 26 déc. 09:40';$('ver').textContent='Version '+VER;try{const d=localStorage.getItem('ldbg');if(d)$('ldbg').textContent='Dernier logo : '+d}catch(e){}try{const d=localStorage.getItem('sdbg');if($('sdbg')&&d)$('sdbg').textContent='Dernière recherche de source : '+sShort(d)}catch(e){}
 $('upd').onclick=async()=>{$('upd').textContent='Mise à jour…';try{const r=await navigator.serviceWorker.getRegistrations();await Promise.all(r.map(x=>x.unregister()));const k=await caches.keys();await Promise.all(k.map(x=>caches.delete(x)))}catch(e){}location.replace(location.pathname+'?v='+Date.now())};
 if('serviceWorker' in navigator){const had=!!navigator.serviceWorker.controller;navigator.serviceWorker.register('sw.js').catch(()=>{});navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!window.__rl){window.__rl=1;location.reload()}})}
 setTab('home');
