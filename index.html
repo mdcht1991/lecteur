@@ -124,8 +124,8 @@ button.exo{cursor:pointer}button.exo:active{background:#f7f4ee;border-color:#234
 .exo em{display:block;margin-top:11px;padding-top:11px;border-top:1px solid #e1e2e4;font:400 14.9px/1.5 Inter,system-ui,sans-serif;color:#2a2925}
 .exo.ok{background:#E9EFF9;border:1.5px solid #23407A;font-weight:500}.exo.ok i{background:#23407A;border-color:#23407A;color:#fff}.exo.ok b{color:#23407A}.exo.ok em{border-color:#c5d1e6;color:#1b1a17}
 .exo.ko i{background:#5a5852;border-color:#5a5852;color:#fff}.exo.ko b{color:#5a5852}
-.exo.no i{color:#5a5852}
-.exo.ok,.exo.ko,.exo.no{animation:exin .28s ease both}.exo.ko{animation-delay:.07s}@keyframes exin{from{opacity:0;transform:translateY(6px)}}@media(prefers-reduced-motion:reduce){.exo.ok,.exo.ko,.exo.no{animation:none}}
+.exo.no{background:transparent;color:#5a5852}.exo.no i{color:#5a5852}.exo.no em{display:none;border-color:#ddd7ca}.all .exo.no em{display:block}
+.exo.ok,.exo.ko,.exo.no{animation:exin .28s ease both}.exo.ko{animation-delay:.07s}@keyframes exin{from{opacity:.35}}@media(prefers-reduced-motion:reduce){.exo.ok,.exo.ko,.exo.no{animation:none}}
 .exa{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0}.exa:empty{display:none}#exm>.exp{margin:14px 0 4px}.exw{margin-top:12px}
 #ex .bc{position:relative;margin:14px 0 0;padding:14px 16px 14px 20px;background:#fff;border:1px solid #e1e2e4;border-radius:16px}#ex .bc::before{content:"";position:absolute;left:0;top:14px;bottom:14px;width:3px;border-radius:2px;background:#23407A}
 #ex .bc.f{margin-top:6px}#ex .bh{padding-right:0}#ex .kt{margin:0}#ex .bt+.kt,#ex .bh+.kt{margin-top:10px}#ex .be{margin:6px 0 12px}#ex .be:last-child,#ex .bl:last-child{margin-bottom:0}#ex .bl li{text-align:left}#ex .bl li b{font-weight:600}#ex .bc .exb{margin-top:2px}
@@ -1310,10 +1310,11 @@ const exNoP=t=>String(t||'').replace(/\(?\b(in )?paragraphs? \d+(?:\s*(?:,|-|–
 function exAskQ(s){const m=$('exm'),b=$('exb'),el=exEl,z=s.q[s.i],a=s.a[s.i],dn=a!=null;if(exP==='t'&&!dn)m.append(el('p','exi','Choose the option that completes the sentence.'));{const h=el('p','exq'+(exP==='t'?' s':'')),[u,v]=z.s.split('______');h.append(u);if(v!=null){const g=el('span','exg');g.setAttribute('role','img');g.setAttribute('aria-label','mot manquant');h.append(g,v)}m.append(h)}
 const mk=(j,c,lab)=>{const x=el(dn?'div':'button','exo'+(c?' '+c:'')),n=el('i'),t=el('span');if(c==='ok'||c==='ko')n.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+(c==='ok'?'M5 12.6l4.6 4.6L19 7.6':'M6.5 6.5l11 11M17.5 6.5l-11 11')+'"/></svg>';else n.textContent='ABCD'[j];if(lab)t.append(el('b','',lab));t.append(z.o[j]);if(dn){const w=exNoP(j===z.k?z.y:z.x[j]);if(w)t.append(el('em','',w))}x.append(n,t);return x};
 if(!dn){z.o.forEach((t,j)=>{const x=mk(j);x.type='button';x.onclick=()=>{if(s.a[s.i]!=null)return;s.a[s.i]=j;exSet(exA,exP,s);exDraw()};m.append(x)});return}
-/* réponse expliquée : la bonne et la tienne, chacune avec sa raison ; les autres à la demande */
-const w=el('div');w.setAttribute('role','status');w.append(mk(z.k,'ok','Correct answer'));if(a!==z.k)w.append(mk(a,'ko','Your answer'));m.append(w);const h=el('div','exa'),see=n=>n.scrollIntoView({behavior:'smooth',block:'nearest'});
+/* les quatre choix restent à leur place ; la raison s'ouvre dans la bonne réponse et dans la tienne, celle des autres à la demande */
+const w=el('div');w.setAttribute('role','status');z.o.forEach((t,j)=>w.append(j===z.k?mk(j,'ok','Correct answer'):j===a?mk(j,'ko','Your answer'):mk(j,'no')));m.append(w);const h=el('div','exa'),see=n=>n.scrollIntoView({behavior:'smooth',block:'nearest'});
 if(z.pas){const r=exBtn('Revoir le passage',()=>{const q=el('p','exp','“'+z.pas.replace(/^["“]|["”]$/g,'')+'”');r.remove();h.before(q);see(q)},1);h.append(r)}
-{const r=exBtn('Autres choix',()=>{const d=el('div','exw');z.o.forEach((t,j)=>{if(j!==z.k&&j!==a)d.append(mk(j,'no'))});r.remove();h.after(d);see(d)},1);h.append(r)}m.append(h);
+{const r=exBtn('Expliquer les autres',()=>{w.classList.add('all');r.remove();see(w.querySelector('.no'))},1);h.append(r)}m.append(h);
+if(a!==z.k)requestAnimationFrame(()=>{const k=w.querySelector('.ko'),g=w.querySelector('.ok');see(z.k>a?g:k)});
 b.append(exBtn(s.i+1<s.q.length?'Question suivante':'Voir le bilan',()=>exNext(s)))}
 function exNext(s){if(s.i+1<s.q.length)s.i++;else{s.end=1;const bad=exP==='t'?s.q.filter((z,i)=>s.a[i]!==z.k).map(z=>z.e):exP==='p'?s.q.filter((z,i)=>s.a[i]&&s.a[i].r&&!s.a[i].r.ok).map(z=>z.e):[];s.bad=bad;exAgain(bad)}exSet(exA,exP,s);exDraw()}
 function exWrite(s){const m=$('exm'),b=$('exb'),el=exEl,z=s.q[s.i],a=s.a[s.i]||{},c=el('article','bc f'),h=el('div','bh');h.append(el('b','bt',z.term));c.append(h,el('p','be',z.exp),el('span','kt','Situation'),el('p','be',z.s));if(!a.r||a.ed){const i=el('p','exi','Write one sentence with ');i.append(el('b','',z.term),' to describe the situation below.');m.append(i)}m.append(c);
@@ -1327,7 +1328,7 @@ if(s.bad&&s.bad.length){const c=el('article','bc');c.append(el('span','kt','À r
 const av=[...document.querySelectorAll('#exo .exr b')].map(x=>Object.keys(EXN).find(k=>EXN[k]===x.textContent)),nx=['c','t','p'].find(k=>k!==p&&av.includes(k)&&!(o[k]&&o[k].end));b.append(exBtn('Retour à l’article',exClose,!!nx));if(nx)b.append(exBtn(EXN[nx],()=>{exP=nx;exStart()}))}
 {const _m=markBank;markBank=function(){const x=_m.apply(this,arguments);try{exCard()}catch(e){}return x}}
 
-const VER='v131 · 27 déc. 13:00';$('ver').textContent='Version '+VER;try{const d=localStorage.getItem('ldbg');if(d)$('ldbg').textContent='Dernier logo : '+d}catch(e){}try{const d=localStorage.getItem('sdbg');if($('sdbg')&&d)$('sdbg').textContent='Dernière recherche de source : '+sShort(d)}catch(e){}
+const VER='v132 · 27 déc. 13:05';$('ver').textContent='Version '+VER;try{const d=localStorage.getItem('ldbg');if(d)$('ldbg').textContent='Dernier logo : '+d}catch(e){}try{const d=localStorage.getItem('sdbg');if($('sdbg')&&d)$('sdbg').textContent='Dernière recherche de source : '+sShort(d)}catch(e){}
 $('upd').onclick=async()=>{$('upd').textContent='Mise à jour…';try{const r=await navigator.serviceWorker.getRegistrations();await Promise.all(r.map(x=>x.unregister()));const k=await caches.keys();await Promise.all(k.map(x=>caches.delete(x)))}catch(e){}location.replace(location.pathname+'?v='+Date.now())};
 if('serviceWorker' in navigator){const had=!!navigator.serviceWorker.controller;navigator.serviceWorker.register('sw.js').catch(()=>{});navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!window.__rl){window.__rl=1;location.reload()}})}
 setTab('home');
