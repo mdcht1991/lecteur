@@ -1,0 +1,39 @@
+name: essai
+on: {push: {branches: [essai-titres]}}
+permissions: {contents: read}
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - run: |
+          for h in rss.nytimes.com feeds.npr.org www.cnbc.com; do echo "ROBOTS $h"; curl -s -m 15 https://$h/robots.txt | grep -iv "sitemap" | head -25; done
+          n=0
+          while read s u; do n=$((n+1)); echo "FLUX $s $u"
+            curl -s -L -m 20 -D h -o f$n -H "Origin: https://mdcht1991.github.io" "$u"
+            grep -i "^HTTP\|^access-control-allow-origin\|^content-type" h | tr -d '\r'; echo "articles: $(grep -o '<item' f$n | wc -l)"
+          done <<X
+          NYT-world https://rss.nytimes.com/services/xml/rss/nyt/World.xml
+          NYT-business https://rss.nytimes.com/services/xml/rss/nyt/Business.xml
+          NYT-tech https://rss.nytimes.com/services/xml/rss/nyt/Technology.xml
+          NYT-home https://rss.nytimes.com/services/xml/rss/nyt/HomePage.xml
+          NPR-news https://feeds.npr.org/1001/rss.xml
+          NPR-world https://feeds.npr.org/1004/rss.xml
+          NPR-business https://feeds.npr.org/1006/rss.xml
+          NPR-tech https://feeds.npr.org/1019/rss.xml
+          CNBC-top https://www.cnbc.com/id/100003114/device/rss/rss.html
+          CNBC-business https://www.cnbc.com/id/10001147/device/rss/rss.html
+          CNBC-tech https://www.cnbc.com/id/19854910/device/rss/rss.html
+          CNBC-world https://www.cnbc.com/id/100727362/device/rss/rss.html
+          X
+          python3 - <<'P'
+          import re,glob,html
+          for i in range(1,13):
+              try:s=open(f'f{i}',encoding='utf8',errors='replace').read()
+              except Exception as e:print(i,e);continue
+              print('TITRES',i)
+              for it in re.findall(r'<item.*?</item>',s,re.S)[:9]:
+                  g=lambda t:html.unescape(re.sub(r'<!\[CDATA\[|\]\]>','',(re.search(rf'<{t}[^>]*>(.*?)</{t}>',it,re.S) or [0,''])[1])).strip()
+                  print(' -',g('title')[:110],'|',g('pubDate')[:22],'|',g('link')[:110])
+          i=open('f9',encoding='utf8',errors='replace').read();k=i.find('<item');print('BRUT CNBC',i[k:k+900])
+          P
