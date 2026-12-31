@@ -111,18 +111,18 @@ async function ask(m, q, o = {}) {
   try {
     const g = { maxOutputTokens: o.max || 32000 }; if (o.json) g.responseMimeType = 'application/json';
     const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${m}:streamGenerateContent?alt=sse&key=${encodeURIComponent(gkey())}`, { method: 'POST', signal: ac.signal, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ contents: [{ parts: [{ text: q }] }], generationConfig: g }) });
-    if (!r.ok) { const t = await r.text().catch(() => ''), d = (t.match(/"retryDelay"\s*:\s*"(\d+)/) || [])[1]; throw E('HTTP ' + r.status, { status: r.status, day: r.status === 429 && /PerDay/i.test(t), wait: Math.min(70, +d || 35), bad: /api[ _]key/i.test(t) }); }
+    if (!r.ok) { const t = await r.text().catch(() => ''), d = (t.match(/"retryDelay"\s*:\s*"(\d+)/) || [])[1]; throw E('erreur ' + r.status, { status: r.status, day: r.status === 429 && /PerDay/i.test(t), wait: Math.min(70, +d || 35), bad: /api[ _]key/i.test(t) }); }
     gQn(m, 1); const rd = r.body.getReader(), dc = new TextDecoder(); let buf = '', out = '', fin = '';
     for (;;) { const { done, value } = await rd.read(); clearTimeout(tm); if (!done) tm = setTimeout(() => ac.abort(), 90000); buf += done ? '\n' : dc.decode(value, { stream: true }); let i;
       while ((i = buf.indexOf('\n')) >= 0) { const l = buf.slice(0, i).trim(); buf = buf.slice(i + 1); if (!l.startsWith('data:')) continue; try { const j = JSON.parse(l.slice(5)), c = (j.candidates || [])[0] || {}; fin = c.finishReason || fin; out += ((c.content || {}).parts || []).filter(p => !p.thought).map(p => p.text || '').join(''); } catch (e) {} o.on && o.on(out); }
       if (done) break; }
     return { t: out, ok: fin === 'STOP' };
-  } catch (e) { if (e.status || e.code) throw e; throw E('réseau', { status: 0 }); } finally { clearTimeout(tm); }
+  } catch (e) { if (e.status || e.code === 'nokey') throw e; throw E(e.name === 'AbortError' ? 'pas de réponse à temps' : 'réseau coupé', { status: 0 }); } finally { clearTimeout(tm); }
 }
 /* modèle léger : fiche du livre et repérage des expressions, en JSON */
 async function light(q) {
-  const l = await gList(), cool = m => (gCool.get(m) || 0) > Date.now(), L = l.filter(m => /lite/.test(m)).sort((a, b) => cool(a) - cool(b)).slice(0, 3); let err = E('aucun modèle', { status: 0 });
-  for (const m of L) try { const r = await ask(m, q, { json: 1, max: 9000, first: 40000 }), a = r.t.indexOf('{'), b = r.t.lastIndexOf('}'); return JSON.parse(r.t.slice(a, b + 1)); } catch (e) { err = e; if (e.code || e.bad || e.status === 403) throw e; if (e.status === 429 || e.status >= 500) gCool.set(m, Date.now() + 60000); }
+  const l = await gList(), cool = m => (gCool.get(m) || 0) > Date.now(), L = l.filter(m => /lite/.test(m)).filter(m => !cool(m)).slice(0, 2); let err = E('aucun modèle', { status: 0 });
+  for (const m of L) try { const r = await ask(m, q, { json: 1, max: 9000, first: 25000 }), a = r.t.indexOf('{'), b = r.t.lastIndexOf('}'); return JSON.parse(r.t.slice(a, b + 1)); } catch (e) { err = e; if (e.code === 'nokey' || e.bad || e.status === 403) throw e; if (e.status === 429 || e.status === 0 || e.status >= 500) gCool.set(m, Date.now() + 60000); }
   throw err;
 }
 const S = (x, n) => esc(typeof x === 'string' ? x : '').slice(0, n);
@@ -238,8 +238,8 @@ function run(b, n) {
       const r = j.r = await getP(b, n) || { ar: [] }; if (!gkey()) throw E('nokey', { code: 'nokey' });
       let miss = missing(b, n, r);
       if (miss.length) {
-        if (!b.sh) { say('Découverte du livre'); try { await sheet(b); } catch (e) { if (e.code || e.bad) throw e; } }
-        if (!r.x) { say('Repérage des expressions difficiles'); try { r.x = await idioms(b, n); await putB(b); await putP(b, n, r); } catch (e) { if (e.code || e.bad) throw e; } }
+        if (!b.sh) { say('Découverte du livre'); try { await sheet(b); } catch (e) { if (e.code === 'nokey' || e.bad) throw e; } }
+        if (!r.x) { say('Repérage des expressions difficiles'); try { r.x = await idioms(b, n); await putB(b); await putP(b, n, r); } catch (e) { if (e.code === 'nokey' || e.bad) throw e; } }
         const alt = (await gList().catch(() => [])).filter(m => !/lite/.test(m) && m !== MAIN); let last = null, waited = 0, sv = 0;
         for (let a = 0; a < 4 && (miss = missing(b, n, r)).length; a++) {
           const m = a < 2 || !alt.length ? MAIN : alt[(a - 2) % alt.length]; say('Traduction en cours'); let got = 0;
@@ -247,7 +247,7 @@ function run(b, n) {
             const o = await ask(m, await prompt(b, n, r, miss), { on: t => { if (take(b, n, r, miss, t)) { got = 1; paint(); clearTimeout(sv); sv = setTimeout(() => putP(b, n, r).catch(() => {}), 300); } } });
             take(b, n, r, miss, o.t, o.ok); last = E('réponse incomplète', { status: 0 });
           } catch (e) {
-            last = e; if (e.code || e.bad || e.status === 403) throw e;
+            last = e; e.m = e.m || m; if (e.code === 'nokey' || e.bad || e.status === 403) throw e;
             if (e.day) { if (m === MAIN) gQfull(MAIN, LIM); throw e; }
             if (e.status === 429) { if (waited++) throw e; say('Gemini demande une courte pause'); await new Promise(z => setTimeout(z, e.wait * 1000)); a--; }
             else if (!got && navigator.onLine === false) throw e; else if (e.status !== 404) await new Promise(z => setTimeout(z, 2500));
@@ -262,7 +262,7 @@ function run(b, n) {
   })();
 }
 const reset = () => { const n = new Date(), p = new Date(n.toLocaleString('en-US', { timeZone: 'America/Los_Angeles' })), h = new Date(n.getTime() + ((24 - p.getHours()) * 60 - p.getMinutes()) * 60000); return Math.round(h.getHours() + h.getMinutes() / 60) % 24 + '\u00a0h'; };
-const msg = e => e.code === 'nokey' ? 'Ajoutez votre clé Gemini dans Réglages pour traduire.' : e.bad || e.status === 403 ? 'Google refuse la clé Gemini. Vérifiez-la dans Réglages.' : navigator.onLine === false ? 'Pas de connexion internet. Ce qui est déjà traduit reste lisible.' : e.day ? 'La limite gratuite du jour est atteinte. Elle revient vers ' + reset() + '.' : e.status === 429 ? 'Gemini reçoit trop de demandes. Réessayez dans une minute.' : 'La traduction s’est interrompue. Ce qui est reçu est gardé, seul le reste sera demandé.';
+const msg = e => e.code === 'nokey' ? 'Ajoutez votre clé Gemini dans Réglages pour traduire.' : e.bad || e.status === 403 ? 'Google refuse la clé Gemini. Vérifiez-la dans Réglages.' : navigator.onLine === false ? 'Pas de connexion internet. Ce qui est déjà traduit reste lisible.' : e.day ? 'La limite gratuite du jour est atteinte. Elle revient vers ' + reset() + '.' : e.status === 429 ? 'Gemini reçoit trop de demandes. Réessayez dans une minute.' : 'La traduction s’est interrompue. Touchez le bouton pour reprendre là où elle s’est arrêtée.';
 
 /* ---- onglet : la liste des livres ---- */
 let books = null;
@@ -330,7 +330,7 @@ function paint() {
   const w = $('trw'), all = R.sh >= e - s, sig = all ? 'fin' : j && j.err ? 'err' + msg(j.err) + (R.sh ? 1 : 0) : j ? 'st' + j.st + (R.sh ? 1 : 0) : ''; if (R.sig !== sig) {
     R.sig = sig; w.textContent = ''; w.className = all || R.sh ? '' : 'mid'; const q = el('div', 'tqr');
     if (all) { if (n + 1 < b.parts.length) q.append(btn('Partie suivante', () => show(b, n + 1, 0, 0), 'b')); else w.append(el('p', '', 'Fin du livre.')); if (n) q.append(btn('Partie précédente', () => show(b, n - 1, 0, 0))); w.append(q); }
-    else if (j && j.err) { const c = j.err.code || j.err.bad || j.err.status === 403; w.append(el('p', '', msg(j.err))); q.append(c ? btn('Ouvrir Réglages', () => { shut(); syncOv(); setTimeout(openCfg, 350); }, 'b') : btn(j.err.day ? 'Réessayer' : R.sh ? 'Traduire la suite' : 'Réessayer', () => run(b, n), 'b')); if (n && !R.sh) q.append(btn('Partie précédente', () => show(b, n - 1, 0, 0))); w.append(q); }
+    else if (j && j.err) { const c = j.err.code === 'nokey' || j.err.bad || j.err.status === 403; w.append(el('p', '', msg(j.err))); if (!c && !j.err.day) w.append(el('p', 'tn0', 'Détail : ' + (j.err.message || j.err.name || 'inconnu').slice(0, 90) + (j.err.m ? ' · ' + j.err.m.replace('gemini-', '') : ''))); q.append(c ? btn('Ouvrir Réglages', () => { shut(); syncOv(); setTimeout(openCfg, 350); }, 'b') : btn(j.err.day ? 'Réessayer' : R.sh ? 'Traduire la suite' : 'Réessayer', () => run(b, n), 'b')); if (n && !R.sh) q.append(btn('Partie précédente', () => show(b, n - 1, 0, 0))); w.append(q); }
     else if (j) { if (!R.sh) w.append(el('b', '', 'Partie ' + (n + 1) + ' sur ' + b.parts.length)); const p = el('p', '', R.sh ? 'La suite arrive. ' : j.st + '. '); const c = el('span', 'tn0'); c.id = 'trz'; p.append(c); w.append(p); if (!R.sh) w.append(el('p', 'tn0', 'Une minute environ. Le texte s’affiche dès les premiers paragraphes.')); }
   }
   if (R.go && (R.sh > R.go.p || all)) { const g = R.go, d = box.children[Math.min(g.p, box.children.length - 1)]; R.go = null; if (d) $('trr').scrollTop = Math.max(0, d.offsetTop + d.offsetHeight * (g.f || 0) - (g.f ? 56 : 66)); }
@@ -373,7 +373,7 @@ function orig(d) {
     const t0 = Date.now(); let c; draw1(w => { part(w, 'Original', en, 'te0', 'en'); const p = el('p', 'tx0', 'Vérification en cours. '); p.setAttribute('role', 'status'); c = el('span', 'tn0', '0 s'); p.append(c); const q = el('div', 'tqr'); q.append(btn('Fermer', close)); w.append(p, q); });
     const tm = setInterval(() => { if (live()) c.textContent = Math.round((Date.now() - t0) / 1000) + ' s'; else clearInterval(tm); }, 1000);
     try { const v = await verify(b, n, i, r); r.v = r.v || {}; r.v[i] = v; putP(b, n, r).catch(() => {}); if (live()) draw1(w => full(w, v)); }
-    catch (e) { if (live()) draw1(w => base(w, e.code || e.bad || e.status === 403 || e.day || e.status === 429 || navigator.onLine === false ? msg(e) : 'Gemini n’a pas répondu. Touchez « Vérifier » pour réessayer.')); } finally { clearInterval(tm); }
+    catch (e) { if (live()) draw1(w => base(w, e.code === 'nokey' || e.bad || e.status === 403 || e.day || e.status === 429 || navigator.onLine === false ? msg(e) : 'Gemini n’a pas répondu. Touchez « Vérifier » pour réessayer.')); } finally { clearInterval(tm); }
   }
   draw1(w => base(w));
 }
@@ -395,7 +395,7 @@ ARABIC: ${ar}`;
   const rd = t => { const j = JSON.parse(t.slice(t.indexOf('{'), t.lastIndexOf('}') + 1)); return chk(j); }, chk = j => { const l = S(j.literal, 700), w = S(j.why, 500), a = S(j.alt, 9000); if (!l || !w) throw E('réponse incomplète', { status: 0 }); return { l, w, a: /[\u0600-\u06FF]/.test(a) && a !== ar ? a : '' }; };
   /* d'abord un modèle complet autre que celui de la traduction, pour garder son quota */
   const l = (await gList()).filter(m => !/lite/.test(m) && m !== MAIN && /^gemini-\d/.test(m) && !((gCool.get(m) || 0) > Date.now()));
-  if (l[0]) try { return rd((await ask(l[0], q, { json: 1, max: 12000, first: 35000 })).t); } catch (e) { if (e.code || e.bad || e.status === 403) throw e; if (e.status === 429 || e.status >= 500) gCool.set(l[0], Date.now() + (e.day ? 36e5 : 6e4)); }
+  if (l[0]) try { return rd((await ask(l[0], q, { json: 1, max: 12000, first: 35000 })).t); } catch (e) { if (e.code === 'nokey' || e.bad || e.status === 403) throw e; if (e.status === 429 || e.status >= 500) gCool.set(l[0], Date.now() + (e.day ? 36e5 : 6e4)); }
   return chk(await light(q));
 }
 
