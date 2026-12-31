@@ -107,17 +107,17 @@ const needs = x => /[A-Za-z]{2}/.test(x);
 const E = (m, o) => Object.assign(new Error(m), o);
 async function ask(m, q, o = {}) {
   if (!gkey()) throw E('nokey', { code: 'nokey' });
-  const ac = new AbortController(); let tm = setTimeout(() => ac.abort(), o.first || 120000);
+  const ac = new AbortController(), fw = () => ac.abort(); if (o.sig) { if (o.sig.aborted) fw(); o.sig.addEventListener('abort', fw); } let tm = setTimeout(() => ac.abort(), o.first || 120000);
   try {
-    const g = { maxOutputTokens: o.max || 32000 }; if (o.json) g.responseMimeType = 'application/json';
+    const g = { maxOutputTokens: o.max || 32000 }; if (o.json) g.responseMimeType = 'application/json'; if (o.think) g.thinkingConfig = o.think;
     const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${m}:streamGenerateContent?alt=sse&key=${encodeURIComponent(gkey())}`, { method: 'POST', signal: ac.signal, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ contents: [{ parts: [{ text: q }] }], generationConfig: g }) });
     if (!r.ok) { const t = await r.text().catch(() => ''), d = (t.match(/"retryDelay"\s*:\s*"(\d+)/) || [])[1]; throw E('erreur ' + r.status, { status: r.status, day: r.status === 429 && /PerDay/i.test(t), wait: Math.min(70, +d || 35), bad: /api[ _]key/i.test(t) }); }
-    gQn(m, 1); const rd = r.body.getReader(), dc = new TextDecoder(); let buf = '', out = '', fin = '';
-    for (;;) { const { done, value } = await rd.read(); clearTimeout(tm); if (!done) tm = setTimeout(() => ac.abort(), 90000); buf += done ? '\n' : dc.decode(value, { stream: true }); let i;
-      while ((i = buf.indexOf('\n')) >= 0) { const l = buf.slice(0, i).trim(); buf = buf.slice(i + 1); if (!l.startsWith('data:')) continue; try { const j = JSON.parse(l.slice(5)), c = (j.candidates || [])[0] || {}; fin = c.finishReason || fin; out += ((c.content || {}).parts || []).filter(p => !p.thought).map(p => p.text || '').join(''); } catch (e) {} o.on && o.on(out); }
+    gQn(m, 1); o.live && o.live('connecté'); const rd = r.body.getReader(), dc = new TextDecoder(); let buf = '', out = '', fin = '';
+    for (;;) { const { done, value } = await rd.read(); clearTimeout(tm); if (!done) tm = setTimeout(() => ac.abort(), out ? 40000 : 90000); buf += done ? '\n' : dc.decode(value, { stream: true }); let i;
+      while ((i = buf.indexOf('\n')) >= 0) { const l = buf.slice(0, i).trim(); buf = buf.slice(i + 1); if (!l.startsWith('data:')) continue; try { const j = JSON.parse(l.slice(5)), c = (j.candidates || [])[0] || {}; fin = c.finishReason || fin; if (((c.content || {}).parts || []).some(p => p.thought)) o.live && o.live('réfléchit'); out += ((c.content || {}).parts || []).filter(p => !p.thought).map(p => p.text || '').join(''); } catch (e) {} if (out && o.on) o.on(out); }
       if (done) break; }
     return { t: out, ok: fin === 'STOP' };
-  } catch (e) { if (e.status || e.code === 'nokey') throw e; throw E(e.name === 'AbortError' ? 'pas de réponse à temps' : 'réseau coupé', { status: 0 }); } finally { clearTimeout(tm); }
+  } catch (e) { if (e.status || e.code === 'nokey') throw e; throw E(e.name === 'AbortError' ? 'pas de réponse à temps' : 'réseau coupé', { status: 0 }); } finally { clearTimeout(tm); o.sig && o.sig.removeEventListener('abort', fw); }
 }
 /* modèle léger : fiche du livre et repérage des expressions, en JSON */
 async function light(q) {
@@ -223,9 +223,24 @@ ${num(b, n, new Set(miss))}
 }
 /* un paragraphe n'est gardé que s'il est complet et en arabe */
 function take(b, n, r, miss, txt, end) {
+  txt = txt.replace(/[٠-٩]+(?=\s*\]\])/g, d => d.replace(/./g, c => '٠١٢٣٤٥٦٧٨٩'.indexOf(c))); if (!/\[\[\s*\d/.test(txt)) txt = txt.replace(/^[ \t*]*(?:\[(\d+)\]|(\d+)[.)])[ \t*]*/gm, (_, x, y) => '[[' + (x || y) + ']] ');
   const re = /\[\[\s*(\d+)\s*\]\]([\s\S]*?)(?=\[\[\s*\d+\s*\]\]|$)/g, [s] = b.parts[n], M = new Set(miss); let m, got = 0;
   while ((m = re.exec(txt))) { if (!end && re.lastIndex >= txt.length) break; const i = m[1] - 1, t = esc(m[2].replace(/\[\[[^\]]*$/, '').replace(/^\s*\((heading|عنوان)\)/i, '').replace(/\*\*|^#+\s*/g, '')); if (!M.has(i) || r.ar[i] || !t) continue; if (!/[\u0600-\u06FF]/.test(t) && nw(b.bl[s + i].x) > 3) continue; r.ar[i] = t; got++; }
   return got;
+}
+
+/* un modèle muet ne bloque plus : sans signe de vie au bout de 15 s, ou sans texte au bout de 50 s, un second part en parallèle ; le premier qui écrit gagne */
+function race(L, q, on, log) {
+  return new Promise((ok, no) => {
+    const runs = []; let n = 0, win = null, over = false, t1 = 0, t2 = 0, last = null; const show = () => log(runs.map(r => r.m.replace('gemini-', '') + ' : ' + r.s).join(' · '), runs.length);
+    const end = (f, x) => { if (over) return; over = true; clearTimeout(t1); clearTimeout(t2); for (const r of runs) r.ac.abort(); f(x); };
+    const next = () => {
+      if (over || win || n >= L.length) return; const r = { m: L[n++], ac: new AbortController(), s: 'attente', on: 1 }; runs.push(r); show(); clearTimeout(t1); clearTimeout(t2); t1 = setTimeout(() => { if (r.s === 'attente') next(); }, 15000); t2 = setTimeout(next, 50000);
+      (async () => { for (const think of [{ thinkingLevel: 'low', includeThoughts: true }, { thinkingLevel: 'low' }, null]) try { return await ask(r.m, q, { sig: r.ac.signal, think, first: 75000, live: s => { if (r.s !== s && !over) { r.s = s; show(); } }, on: t => { if (win && win !== r) return; if (!win) { win = r; clearTimeout(t1); clearTimeout(t2); for (const x of runs) if (x !== r) x.ac.abort(); } r.s = 'écrit'; on(t); } }); } catch (e) { if (e.status !== 400 || e.bad || !think) throw e; } })()
+        .then(o => { if (win && win !== r) return; if (!o.t) throw E('réponse vide', { status: 0 }); end(ok, o); }).catch(e => { r.on = 0; if (over || (win && win !== r)) return; e.m = r.m; r.s = e.message; show(); if (!last || r.m === MAIN) last = e; if (win === r || e.bad || e.status === 403 || e.code === 'nokey') return end(no, e); if (n < L.length && !(e.day && r.m === MAIN)) next(); else if (!runs.some(x => x.on)) end(no, last); });
+    };
+    next();
+  });
 }
 
 /* ---- traduction d'une partie : ce qui est reçu est enregistré aussitôt et n'est jamais redemandé ---- */
@@ -241,16 +256,16 @@ function run(b, n) {
         if (!b.sh) { say('Découverte du livre'); try { await sheet(b); } catch (e) { if (e.code === 'nokey' || e.bad) throw e; } }
         if (!r.x) { say('Repérage des expressions difficiles'); try { r.x = await idioms(b, n); await putB(b); await putP(b, n, r); } catch (e) { if (e.code === 'nokey' || e.bad) throw e; } }
         const alt = (await gList().catch(() => [])).filter(m => !/lite/.test(m) && m !== MAIN); let last = null, waited = 0, sv = 0;
-        for (let a = 0; a < 4 && (miss = missing(b, n, r)).length; a++) {
-          const m = a < 2 || !alt.length ? MAIN : alt[(a - 2) % alt.length]; say('Traduction en cours'); let got = 0;
+        for (let a = 0; a < 3 && (miss = missing(b, n, r)).length; a++) {
+          say('Traduction en cours'); let got = 0;
           try {
-            const o = await ask(m, await prompt(b, n, r, miss), { on: t => { if (take(b, n, r, miss, t)) { got = 1; paint(); clearTimeout(sv); sv = setTimeout(() => putP(b, n, r).catch(() => {}), 300); } } });
-            take(b, n, r, miss, o.t, o.ok); last = E('réponse incomplète', { status: 0 });
+            const o = await race([MAIN, ...alt.filter(m => /^gemini-\d/.test(m)).slice(0, 2)], await prompt(b, n, r, miss), t => { if (take(b, n, r, miss, t)) { got = 1; paint(); clearTimeout(sv); sv = setTimeout(() => putP(b, n, r).catch(() => {}), 300); } }, (t, k) => { j.log = t; if (k > 1) say('Gemini est lent, un second modèle est lancé'); });
+            if (!take(b, n, r, miss, o.t, o.ok) && !got) { last = E('réponse mal présentée : ' + o.t.slice(0, 40), { status: 0 }); continue; } last = E('réponse incomplète', { status: 0 });
           } catch (e) {
-            last = e; e.m = e.m || m; if (e.code === 'nokey' || e.bad || e.status === 403) throw e;
-            if (e.day) { if (m === MAIN) gQfull(MAIN, LIM); throw e; }
-            if (e.status === 429) { if (waited++) throw e; say('Gemini demande une courte pause'); await new Promise(z => setTimeout(z, e.wait * 1000)); a--; }
-            else if (!got && navigator.onLine === false) throw e; else if (e.status !== 404) await new Promise(z => setTimeout(z, 2500));
+            last = e; if (e.code === 'nokey' || e.bad || e.status === 403) throw e;
+            if (e.day) { if (e.m === MAIN) gQfull(MAIN, LIM); throw e; }
+            if (e.status === 429) { if (waited++) throw e; say('Gemini demande une courte pause'); await new Promise(z => setTimeout(z, e.wait * 1000)); }
+            else if (!got && (navigator.onLine === false || a || /pas de réponse/.test(e.message))) throw e; else await new Promise(z => setTimeout(z, 2500));
           } finally { clearTimeout(sv); await putP(b, n, r); }
         }
         if (missing(b, n, r).length) throw last || E('réponse incomplète', { status: 0 });
@@ -331,12 +346,12 @@ function paint() {
     R.sig = sig; w.textContent = ''; w.className = all || R.sh ? '' : 'mid'; const q = el('div', 'tqr');
     if (all) { if (n + 1 < b.parts.length) q.append(btn('Partie suivante', () => show(b, n + 1, 0, 0), 'b')); else w.append(el('p', '', 'Fin du livre.')); if (n) q.append(btn('Partie précédente', () => show(b, n - 1, 0, 0))); w.append(q); }
     else if (j && j.err) { const c = j.err.code === 'nokey' || j.err.bad || j.err.status === 403; w.append(el('p', '', msg(j.err))); if (!c && !j.err.day) w.append(el('p', 'tn0', 'Détail : ' + (j.err.message || j.err.name || 'inconnu').slice(0, 90) + (j.err.m ? ' · ' + j.err.m.replace('gemini-', '') : ''))); q.append(c ? btn('Ouvrir Réglages', () => { shut(); syncOv(); setTimeout(openCfg, 350); }, 'b') : btn(j.err.day ? 'Réessayer' : R.sh ? 'Traduire la suite' : 'Réessayer', () => run(b, n), 'b')); if (n && !R.sh) q.append(btn('Partie précédente', () => show(b, n - 1, 0, 0))); w.append(q); }
-    else if (j) { if (!R.sh) w.append(el('b', '', 'Partie ' + (n + 1) + ' sur ' + b.parts.length)); const p = el('p', '', R.sh ? 'La suite arrive. ' : j.st + '. '); const c = el('span', 'tn0'); c.id = 'trz'; p.append(c); w.append(p); if (!R.sh) w.append(el('p', 'tn0', 'Une minute environ. Le texte s’affiche dès les premiers paragraphes.')); }
+    else if (j) { if (!R.sh) w.append(el('b', '', 'Partie ' + (n + 1) + ' sur ' + b.parts.length)); const p = el('p', '', R.sh ? 'La suite arrive. ' : j.st + '. '); const c = el('span', 'tn0'); c.id = 'trz'; p.append(c); w.append(p); if (!R.sh) w.append(el('p', 'tn0', 'Une minute environ. Le texte s’affiche dès les premiers paragraphes.'), Object.assign(el('p', 'tn0'), { id: 'trl' })); }
   }
   if (R.go && (R.sh > R.go.p || all)) { const g = R.go, d = box.children[Math.min(g.p, box.children.length - 1)]; R.go = null; if (d) $('trr').scrollTop = Math.max(0, d.offsetTop + d.offsetHeight * (g.f || 0) - (g.f ? 56 : 66)); }
   foot(); head();
 }
-setInterval(() => { const c = $('trz'); if (c && R && !document.hidden) { const j = J[pk(R.b, R.n)]; if (j) c.textContent = Math.round((Date.now() - j.t0) / 1000) + ' s'; } }, 1000);
+setInterval(() => { const c = $('trz'); if (c && R && !document.hidden) { const j = J[pk(R.b, R.n)]; if (j) { const s = Math.round((Date.now() - j.t0) / 1000), l = $('trl'); c.textContent = s + ' s'; if (l) l.textContent = s > 20 && j.log ? 'Détail : ' + j.log : ''; } } }, 1000);
 function foot() { const { b, n } = R, j = J[pk(b, n + 1)]; $('trf').textContent = 'Partie ' + (n + 1) + ' sur ' + b.parts.length + (R.nx ? ' · la suivante est prête' : j && !j.err ? ' · la suivante se prépare' : ''); }
 function top() { const L = X().children, y = $('trh').offsetHeight + 4; let a = 0, z = L.length; while (a < z) { const m = (a + z) >> 1; if (L[m].getBoundingClientRect().bottom > y) z = m; else a = m + 1; } return a >= L.length ? null : { d: L[a], i: a, f: Math.max(0, Math.min(1, (y - 4 - L[a].getBoundingClientRect().top) / (L[a].offsetHeight || 1))) }; }
 function head() { const t = top(); let d = t ? t.d : X().lastElementChild; while (d && !/^H/.test(d.tagName)) d = d.previousElementSibling; $('trc').textContent = d ? d.textContent : R.b.sh && R.b.sh.ar || R.b.title; }
